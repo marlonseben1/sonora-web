@@ -1,6 +1,6 @@
 # Sonora — Arquitetura do site (`sonora-web`)
 
-> Ainda sem código: este documento é o plano. Detalhes do dia a dia (regras do Biome, agents do Claude, fluxo de git) ficam no `CLAUDE.md` e no `.claude/` deste repo.
+> Este documento é o plano; o scaffold já existe e o resto entra por issue. Detalhes do dia a dia (regras do Biome, agents do Claude, fluxo de git) ficam no `CLAUDE.md` e no `.claude/` deste repo.
 
 ## 1. Stack
 
@@ -82,7 +82,7 @@ ARG VITE_API_URL
 RUN pnpm build
 
 FROM nginxinc/nginx-unprivileged:alpine
-COPY --from=build /app/build /usr/share/nginx/html
+COPY --from=build /app/dist /usr/share/nginx/html
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 8080
 ```
