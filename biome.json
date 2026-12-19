@@ -1,0 +1,208 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": ["**", "!docs", "!.claude", "!**/*.md"]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 80
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "noDefaultExport": "error",
+        "useBlockStatements": "error",
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["camelCase"]
+          }
+        },
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": ["src", "src/**", "@/**"],
+                "message": "Importe a partir de src/ sem prefixo: modules/..., shared/..."
+              },
+              {
+                "group": ["modules/*/*/**"],
+                "message": "Entre módulos, importe só pelo index.ts do módulo."
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["*.config.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDefaultExport": "off",
+            "useFilenamingConvention": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/containers/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["src", "src/**", "@/**"],
+                    "message": "Importe a partir de src/ sem prefixo: modules/..., shared/..."
+                  },
+                  {
+                    "group": ["modules/*/*/**"],
+                    "message": "Entre módulos, importe só pelo index.ts do módulo."
+                  },
+                  {
+                    "group": ["app", "app/**", "../**/app", "../**/app/**"],
+                    "message": "Os imports só descem (app → containers → modules/fluxos → modules/entidades → shared): containers/ não importa daqui."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/modules/fluxos/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["src", "src/**", "@/**"],
+                    "message": "Importe a partir de src/ sem prefixo: modules/..., shared/..."
+                  },
+                  {
+                    "group": ["modules/*/*/**"],
+                    "message": "Entre módulos, importe só pelo index.ts do módulo."
+                  },
+                  {
+                    "group": [
+                      "app",
+                      "app/**",
+                      "containers/**",
+                      "../**/containers/**",
+                      "../**/app",
+                      "../**/app/**"
+                    ],
+                    "message": "Os imports só descem (app → containers → modules/fluxos → modules/entidades → shared): modules/fluxos/ não importa daqui."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/modules/entidades/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["src", "src/**", "@/**"],
+                    "message": "Importe a partir de src/ sem prefixo: modules/..., shared/..."
+                  },
+                  {
+                    "group": ["modules/*/*/**"],
+                    "message": "Entre módulos, importe só pelo index.ts do módulo."
+                  },
+                  {
+                    "group": [
+                      "app",
+                      "app/**",
+                      "containers/**",
+                      "modules/fluxos/**",
+                      "../**/fluxos/**",
+                      "../**/containers/**",
+                      "../**/app",
+                      "../**/app/**"
+                    ],
+                    "message": "Os imports só descem (app → containers → modules/fluxos → modules/entidades → shared): modules/entidades/ não importa daqui."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/shared/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["src", "src/**", "@/**"],
+                    "message": "Importe a partir de src/ sem prefixo: modules/..., shared/..."
+                  },
+                  {
+                    "group": ["modules/*/*/**"],
+                    "message": "Entre módulos, importe só pelo index.ts do módulo."
+                  },
+                  {
+                    "group": [
+                      "app",
+                      "app/**",
+                      "containers/**",
+                      "modules/**",
+                      "../**/modules/**",
+                      "../**/containers/**",
+                      "../**/app",
+                      "../**/app/**"
+                    ],
+                    "message": "Os imports só descem (app → containers → modules/fluxos → modules/entidades → shared): shared/ não importa daqui."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

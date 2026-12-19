@@ -9,7 +9,8 @@ e usado também no desktop. A pessoa entra com Google, registra os álbuns que e
 meia em meia estrela e comentário, monta um top 4 e vê tudo num diário. A API em Go fica no
 repositório separado `sonora-api`; um app Flutter vem depois.
 
-Estado: **sem código ainda.** O scaffold entra por issue, e cada biblioteca só quando for usada.
+Estado: **scaffold** (Vite + React + TypeScript, Biome com a regra de camadas, husky e CI). Cada
+biblioteca entra só na issue que a usa.
 
 ## Documentação
 
@@ -56,8 +57,20 @@ Contrato da API: skill `consultar-api` (lê o OpenAPI gerado pela API).
 
 ## Comandos
 
-Ainda não há código. Os comandos (dev, build, Biome, `tsc`, testes) entram com a issue do scaffold
-e serão listados aqui.
+Primeira vez: Node 24 e `corepack enable` (o pnpm vem do campo `packageManager`), depois
+`pnpm install`, que também liga o hook de pre-commit. A API roda à parte (`sonora-api`, `make dev`).
+
+| Comando          | O que faz                                                             |
+| ---------------- | --------------------------------------------------------------------- |
+| `pnpm dev`       | Site em `http://localhost:5173`, recarregando ao salvar               |
+| `pnpm build`     | `tsc` e build de produção em `dist/`                                  |
+| `pnpm preview`   | Serve o `dist/` localmente                                            |
+| `pnpm typecheck` | `tsc -b`                                                              |
+| `pnpm lint`      | Biome (lint, formatação e regra de imports por camada)                |
+| `pnpm format`    | Biome corrigindo o que dá                                             |
+
+O pre-commit roda o Biome nos arquivos do commit. O CI (`.github/workflows/ci.yml`) roda Biome,
+`tsc` e build em todo PR para a `main` e em push na `main`.
 
 ## Padrões técnicos
 

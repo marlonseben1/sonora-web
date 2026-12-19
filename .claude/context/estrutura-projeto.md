@@ -61,7 +61,11 @@ import { CapaAlbum } from 'modules/entidades/catalogo/pecas/capaAlbum/capaAlbum'
 - Precisou de uma direção nova entre módulos do mesmo nível ou apareceu um ciclo? Discuta com o
   agente `cto` e com o dono antes.
 
-O Biome vai verificar a hierarquia (`noRestrictedImports` no `biome.json`) quando o scaffold existir.
+O Biome verifica a hierarquia (`noRestrictedImports` no `biome.json`) no `pnpm lint`, no
+pre-commit e no CI: import que sobe de camada (sem prefixo ou relativo), com prefixo `src/` ou `@/`,
+ou sem prefixo entrando num arquivo interno de outro módulo (`modules/<nivel>/<dominio>/...`). Não
+verifica import relativo entrando no interior de outro módulo nem import do próprio `index.ts`:
+isso fica para a revisão.
 
 ## Peças do `shared/` previstas (`docs/web-03-design-system.md`, seção 5)
 

@@ -3,7 +3,17 @@
 Site da **Sonora**, um diário de álbuns: entre com Google, registre o que você escutou com nota e
 comentário, monte seu top 4 e acompanhe tudo num diário. Instalável como app (PWA) no celular.
 
-> Em planejamento. Ainda não há código.
+> Em desenvolvimento.
+
+## Rodando localmente
+
+Precisa de Node 24 e da [API](https://github.com/marlonseben1/sonora-api) rodando em `http://localhost:8080`.
+
+```bash
+corepack enable
+pnpm install
+pnpm dev        # http://localhost:5173
+```
 
 ## Documentação
 
@@ -13,7 +23,7 @@ comentário, monte seu top 4 e acompanhe tudo num diário. Instalável como app 
 - [Requisitos do site](docs/web-04-requisitos.md)
 
 Produto, requisitos, API e as demais decisões ficam no repositório da API,
-[`sonora-api`](../sonora-api), em `docs/`.
+[`sonora-api`](https://github.com/marlonseben1/sonora-api), em `docs/`.
 
 ## Stack
 
