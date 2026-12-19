@@ -1,0 +1,138 @@
+# Sonora — Mapa de telas e estados (MVP)
+
+## 1. Catálogo de estados e feedbacks (componentes globais)
+
+| Estado | Quando | Como aparece |
+|---|---|---|
+| **Carregando (primeira carga)** | Abrir uma tela pela primeira vez | Esqueleto com o formato da tela (como o "10 · Feed carregando" do protótipo) |
+| **Carregando (ação)** | Salvar escuta, salvar perfil | Botão em estado "Salvando…" com indicador, desabilitado, com o disco girando |
+| **Tela cheia** | Entrar, concluir primeiro acesso | Disco girando no centro |
+| **Vazio** | Diário sem escutas, perfil novo, busca sem resultado, top 4 vazio | Mensagem de estado: ilustração/ícone, título, uma frase e **uma ação** |
+| **Sem conexão** | Requisição falhou por rede | **Tela inteira** com "Tentar de novo" (como o "15 · Sem conexão"). Se já havia dado na tela, mantém o dado e mostra um aviso no topo |
+| **Erro geral** | 5xx ou erro inesperado | **Tela inteira** com "Tentar de novo" e "Voltar ao início" (como o "16 · Algo deu errado") |
+| **Não encontrado** | `/@usuario` inexistente, álbum com MBID inválido | Tela com "Perfil não encontrado" / "Álbum não encontrado" |
+| **Catálogo fora do ar** | MusicBrainz indisponível na busca | Mensagem na própria busca: "A busca está fora do ar agora. Tente em alguns minutos." O resto do site segue normal |
+| **Toast de sucesso** | Escuta salva, perfil salvo, escuta excluída | Toast curto ("Escuta salva", "Perfil atualizado"). Excluir só com confirmação |
+| **Erro de campo** | Validação | Mensagem embaixo do campo, foco no primeiro campo com erro |
+| **Confirmação** | Excluir escuta, sair de todos os dispositivos, excluir conta | Dialog com ação destrutiva destacada |
+| **Atualização disponível** | Nova versão da PWA | Faixa com "Atualizar" (nunca recarrega sozinho) |
+
+## 2. Navegação
+
+```
+                 ┌─────────── não logado ────────────┐
+/@usuario  ──▶   (sem login) Entrar, depois volta    │
+/entrar    ──▶   Entrar ──Google──▶ (1º acesso?) ──sim──▶ Primeiro acesso
+                                       │não                  │
+                                       ▼                     ▼
+                 ┌──────────── logado (barra inferior / trilho lateral) ───────────┐
+                 │  Perfil  │  Adicionar  │  Diário                                 │
+                 └────┬─────┴──────┬──────┴────┬─────────────────────────────────────┘
+                      │            │           │
+            Editar perfil      Álbum ◀─────────┤ (tocar numa escuta abre a edição)
+                 │  └─ Buscar álbum para o top 4
+               Conta            └─ Registrar escuta (modal)
+```
+
+- ✅ Sem Feed no MVP. A barra tem 3 itens: inferior no celular, lateral fixa no desktop (ver seção 4).
+- Rotas do site: `/entrar`, `/primeiro-acesso`, `/` (meu perfil), `/adicionar`, `/album/:mbid`, `/diario`, `/perfil/editar`, `/conta`, `/@:nomeUsuario`.
+- Logado abrindo `/@seu-proprio-usuario` vê o próprio perfil com o botão Editar.
+
+## 3. Telas
+
+### A. Entrar
+- Nome, frase curta ("Registre os álbuns que você escuta, monte seu top 4 e acompanhe seu diário") e **Continuar com Google**.
+- Linha de aceite com links para Termos e Privacidade.
+- No Safari do iPhone fora do modo instalado: dica "Adicionar à Tela de Início".
+- Erros: Google cancelado (volta sem mensagem), conta em exclusão (entrar cancela a exclusão), erro de rede.
+
+### B. Primeiro acesso (uma tela só)
+- Nome de usuário (vem com uma sugestão livre baseada no nome do Google, RF-AUTH-09; verificação de disponibilidade enquanto digita), nome de exibição (vem preenchido com o nome do Google), aceite dos termos e declaração de **18 anos ou mais**.
+- Aviso junto do campo: depois de escolher, o nome de usuário só pode ser trocado de novo em 30 dias.
+- Botão **Começar** → meu perfil vazio.
+
+### C. Meu perfil
+- Cabeçalho: avatar com a inicial, nome de exibição, `@usuario`, bio, botões **Editar perfil** e **Compartilhar**.
+- **Top 4**: 4 capas em ordem. Vazio: 4 espaços com "Escolher no Editar perfil".
+- **Estatísticas**: total de escutas, média, distribuição das notas em 10 barras.
+- **Escutas recentes**: últimas 6 no celular e 8 no desktop, com "Ver diário".
+- Vazio (perfil novo): mensagem com ação "Registrar minha primeira escuta" → Adicionar.
+
+### D. Perfil de outra pessoa `/@usuario` (só logado)
+- Igual ao C, só leitura: sem Editar, com **Compartilhar**, com a barra de navegação normal.
+- Diário da pessoa em `/@usuario/diario` (mesma lista do H, sem editar).
+- Não logado: vai para **Entrar** e, depois do login (e do primeiro acesso, se for conta nova), volta para o perfil do link.
+- Não encontrado: estado "Perfil não encontrado".
+
+### E. Adicionar / busca
+- Campo de busca com foco ao abrir, debounce, mínimo 2 caracteres.
+- Resultados: capa, título, artista, ano, tipo. **Só álbuns**. **Sem estrela de favoritar**.
+- Rodapé: "Resultados do catálogo MusicBrainz. Capas via Cover Art Archive." (atribuição).
+- Tocar num resultado → Álbum.
+- Sem resultado: "Nada encontrado para “…”. Confira a grafia ou busque pelo artista."
+- Catálogo fora do ar: mensagem da seção 1.
+
+### F. Álbum
+- Capa grande, título, artistas, tipo e ano.
+- **Registrar escuta** (botão principal). **Sem "Favoritar"**.
+- **Minhas escutas** deste álbum: data, nota, comentário; nota atual em destaque. Tocar numa escuta → editar.
+- **Faixas**: número, título, duração.
+
+### G. Registrar / editar escuta (modal)
+- Título do álbum e artista no topo.
+- **Ouvido em**: hoje por padrão, "Alterar" abre o seletor de data (nunca no futuro, sem limite no passado).
+- **Nota obrigatória**: 5 estrelas com meia estrela (toque na metade esquerda = meia). **Salvar escuta** fica desabilitado até escolher a nota. Leitor de tela: "Nota, 3,5 de 5".
+- **Comentário** opcional, até 500 caracteres, com contador.
+- **Cancelar** e **Salvar escuta** (travado enquanto envia, para não duplicar). Na edição: **Excluir escuta** (só confirmação).
+- Fechar com alteração pendente pergunta se quer descartar.
+
+### H. Diário
+- Agrupado por mês ("Dezembro de 2026") e dia ("Hoje · 15 dez", "12 dez").
+- Cada linha: capa pequena, título, artista, nota em estrelas, ícone se tem comentário.
+- Rolagem infinita (cursor).
+- Vazio: "Seu diário começa na primeira escuta" + ação → Adicionar.
+
+### I. Editar perfil
+- Cabeçalho com **Cancelar** e **Salvar**.
+- Nome de exibição, nome de usuário (disponibilidade ao vivo; bloqueado com a data liberada se a última escolha tiver menos de 30 dias), bio com contador.
+- **Álbuns favoritos (top 4)**: 4 posições numeradas; cada uma com capa, título, artista e **Remover**; posição vazia com **Adicionar álbum** (abre a busca em modo "escolher"). Reordenar arrastando (e com botões subir/descer para teclado e leitor de tela).
+  - Sem buracos: **Remover** faz os álbuns de baixo subirem, e as posições vazias ficam sempre no fim.
+  - Ao escolher um álbum na busca, a posição já aparece preenchida com o que veio da busca (capa, título, artista). Ao mesmo tempo, o site pede o detalhe do álbum em segundo plano, sem esperar a resposta nem mostrar erro: isso faz a API copiar o álbum do MusicBrainz antes do **Salvar**. Sem isso, salvar com álbuns que ninguém abriu ainda pode levar uns 20 segundos (a API copia um de cada vez, na fila de 1 req/s ao MusicBrainz).
+  - **Salvar** fica travado e com carregando enquanto grava: se a cópia em segundo plano não terminou ou falhou, a API copia o álbum no próprio salvar.
+- **Sem "Músicas favoritas"**.
+- Link para **Conta**.
+
+### J. Conta
+- Sair, sair de todos os dispositivos.
+- Exportar meus dados (JSON baixado na hora).
+- Excluir conta (texto explicando a carência e o que é apagado; confirmação digitando o nome de usuário).
+- Links: Termos de Uso, Política de Privacidade, sobre o MusicBrainz/Cover Art Archive.
+
+## 4. Versão desktop
+
+Vale a partir de **900 px** de largura (o `md` do MUI). Abaixo disso é a versão celular descrita na seção 3. No protótipo, o seletor **Celular / Desktop** na lateral troca a moldura.
+
+**Moldura das telas logadas**: barra lateral fixa de 248 px à esquerda + conteúdo à direita, limitado a 1080 px e centralizado.
+
+| Barra lateral (de cima para baixo) | Comportamento |
+|---|---|
+| Marca "Sonora" | Símbolo do disco + nome |
+| Botão primário **Registrar escuta** | Abre Adicionar (busca). É o mesmo destino do "Adicionar" do celular |
+| Perfil · Diário | Item atual com fundo de superfície e ícone na cor primária |
+| Usuário (avatar, nome, @) no rodapé | Abre Conta |
+
+| Tela | Desktop |
+|---|---|
+| A. Entrar | Duas colunas: disco à esquerda; nome, texto e "Continuar com Google" à direita. Sem a dica do iPhone |
+| B. Primeiro acesso | Coluna estreita, centralizada na altura, sem barra lateral |
+| C. Meu perfil / D. Perfil de outra pessoa | Coluna esquerda (até 360 px): cabeçalho, ações, top 4, notas. Coluna direita: escutas recentes em grade (8 no desktop, 6 no celular). Os dois com a barra lateral |
+| E. Adicionar | Coluna estreita. No modo "Escolher álbum" do top 4 a barra lateral aparece com Perfil marcado |
+| F. Álbum | Esquerda: capa grande, título, artista, "Registrar escuta". Direita: suas escutas e faixas. Barra lateral marca a origem (Perfil, Diário ou Registrar escuta) |
+| G. Registrar / editar escuta | **Dialog centralizado** de até 480 px, sem a alça da folha. Mesmo conteúdo e mesmas regras |
+| H. Diário | Coluna estreita (até 680 px), mesma lista do celular, com destaque ao passar o mouse |
+| I. Editar perfil | Título à esquerda; Cancelar e Salvar (botão primário) à direita. Esquerda: nome, usuário, bio, link para Conta. Direita: top 4 |
+| J. Conta | Coluna estreita, barra lateral com o usuário marcado |
+| Estados | Iguais, centralizados na área de conteúdo. O esqueleto de carregamento segue as duas colunas do perfil |
+
+- Listas e cartões ganham estado de *hover*; foco visível continua igual.
+- No app real, a ordem dos itens no DOM acompanha a ordem visual de cada versão (no protótipo a barra é reordenada com CSS para reaproveitar o markup).

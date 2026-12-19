@@ -1,0 +1,78 @@
+# Estrutura do projeto
+
+O `src/` é organizado **por domínio**, com quatro pastas e uma regra: os imports só descem.
+Plano completo em `docs/web-01-arquitetura.md`.
+
+## As 4 pastas
+
+```
+src/
+  app/          bootstrap: rotas, layouts, providers, configurarDependencias, carregamento após login, reset das stores
+  containers/   telas: montam as peças dos módulos
+  modules/      tudo de um domínio: api, queries, store, regras, componentes, dialogs
+    entidades/  dados base que os fluxos consomem
+    fluxos/     processos do produto
+  shared/       genérico, não conhece nenhum domínio
+```
+
+## A regra principal: os imports só descem
+
+```
+app/ → containers/ → modules/fluxos/ → modules/entidades/ → shared/
+```
+
+- **Entidades**: `sessao`, `catalogo`, `usuario`
+- **Fluxos**: `escutas`, `perfil`
+- **Containers**: `entrar`, `primeiroAcesso`, `perfil`, `perfilOutro`, `adicionar`, `album`,
+  `diario`, `editarPerfil`, `conta`
+
+`shared/` nunca importa de `modules/`. Uma entidade nunca importa um fluxo. Na dúvida se um
+domínio é entidade ou fluxo: **se é consumido por vários fluxos e não depende de nenhum, é
+entidade.**
+
+## Onde coloco meu código?
+
+| É… | Vai para |
+|---|---|
+| Uma tela, rota ou layout de página | `containers/` (layouts em `app/layouts`) |
+| Estado só da tela (aba ativa, filtro aberto) | `containers/` |
+| Chamada à API, query, store, regra | `modules/<nivel>/<dominio>/` |
+| Componente ou dialog de um domínio | `modules/<nivel>/<dominio>/pecas/` |
+| Algo genérico usado por **dois ou mais** módulos | `shared/` (pasta pelo que faz: `ui/loading`, `errors`…) |
+| Algo que conhece vários módulos (carregar dados após login, reset de stores) | `app/` |
+| Na dúvida | No módulo que usa. Só sobe para `shared/` quando um segundo módulo precisar |
+
+## Importando de outro módulo ou do shared
+
+Cada módulo e cada pasta do `shared/` expõe o que é público pelo seu `index.ts`.
+
+```ts
+// ✅ pela API pública
+import { CapaAlbum } from 'modules/entidades/catalogo';
+import { Loading } from 'shared/ui/loading';
+
+// ❌ arquivo interno
+import { CapaAlbum } from 'modules/entidades/catalogo/pecas/capaAlbum/capaAlbum';
+```
+
+- Importe a partir de `src/`, sem prefixo (`modules/...`, `shared/...`, nunca `src/modules/...` nem `@/`).
+- Dentro do próprio módulo, imports relativos; nunca importe o próprio `index.ts`.
+- Só **named exports** (`export const X`), nunca `export default`.
+- Precisou de uma direção nova entre módulos do mesmo nível ou apareceu um ciclo? Discuta com o
+  agente `cto` e com o dono antes.
+
+O Biome vai verificar a hierarquia (`noRestrictedImports` no `biome.json`) quando o scaffold existir.
+
+## Peças do `shared/` previstas (`docs/web-03-design-system.md`, seção 5)
+
+| Peça | O que faz |
+|---|---|
+| `shared/ui/loading` | Pilha de bloqueios de tela com o disco girando: `Loading.while(promise)`, `Loading.show()` → `{ hide }` |
+| `shared/ui/dialogs` | `Dialogs.confirm(...)` e `Dialogs.open(Componente, payload)`, dentro ou fora do React |
+| `shared/ui/notify` | Toast (`sonner`): sucesso curto, erro com o texto do `normalize` |
+| `shared/ui/estados` | Vazio, sem conexão, erro, não encontrado, esqueletos |
+| `shared/errors` | `normalize(erro)` → `{ title, description, kind, recognized, statusCode, payload }` a partir do envelope `{ erro: { codigo, mensagem, tipo, campos } }` |
+| `shared/lib` | Cliente axios (interceptor: erro vira `Error` com `statusCode`, 401 chama o handler de sessão) e `queryClient` |
+| `shared/queries` | `createQuery` (TanStack Query) |
+
+Cada peça só nasce quando a primeira tela precisar dela.

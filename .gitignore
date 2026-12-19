@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+*.tsbuildinfo
+vite.config.ts.timestamp-*
+
+.env
+.env.*
+!.env.example
+
+.claude/settings.local.json
+
+.DS_Store
+.idea/
+.vscode/
+.zed/

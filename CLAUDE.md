@@ -1,0 +1,112 @@
+# CLAUDE.md
+
+Este arquivo orienta o Claude Code ao trabalhar neste repositório.
+
+## O que é este projeto
+
+Site da **Sonora**, um diário de álbuns ("Letterboxd de álbuns"), instalável como **PWA** no celular
+e usado também no desktop. A pessoa entra com Google, registra os álbuns que escutou com nota de
+meia em meia estrela e comentário, monta um top 4 e vê tudo num diário. A API em Go fica no
+repositório separado `sonora-api`; um app Flutter vem depois.
+
+Estado: **sem código ainda.** O scaffold entra por issue, e cada biblioteca só quando for usada.
+
+## Documentação
+
+Os docs do site ficam aqui em `docs/`; os do produto e da API, em `sonora-api/docs/` (os dois
+repos lado a lado).
+
+| Doc | Para quê |
+|---|---|
+| `docs/web-01-arquitetura.md` | Plano do site: stack, estrutura, PWA, Docker |
+| `docs/web-02-telas.md` | Telas e estados (seção 4: desktop) |
+| `docs/web-03-design-system.md` | Tokens, contraste, componentes, regras de UI |
+| `docs/web-04-requisitos.md` | Requisitos só de tela: acessibilidade, compartilhar, placeholder de capa, Salvar travado |
+| `docs/prototipo/index.html` | Protótipo navegável (celular e desktop): referência visual |
+| `docs/brand/` | Logo e ícone da PWA |
+| `sonora-api/docs/api-05-endpoints.md` | Rotas, objetos e códigos de erro |
+
+Decisão nova ou mudada: atualize os docs afetados no mesmo PR, no repo a que ela pertence.
+
+## Nada é assumido
+
+O dono do projeto decide. Qualquer escolha de produto ou técnica que não esteja nos docs vira
+**pergunta**, com opções e uma recomendação, antes de implementar.
+
+## Subagents
+
+- **frontend**: lógica, estado (Zustand/TanStack Query), API, sessão, formulários, rotas, PWA.
+- **ui**: visual com MUI e o tema próprio, layout celular/desktop, ícones, acessibilidade.
+- **cto**: decisões de arquitetura, dependências e padrões novos. Não modifica arquivos.
+
+Antes de introduzir uma dependência, criar um padrão novo de estado, formulário, dialog ou erro, ou
+mudar o que o site consome da API, consulte o **cto**. Nenhum subagent pode commitar, dar push,
+resetar ou mergear. Podem criar branch.
+
+## Arquitetura em camadas
+
+```
+app/ → containers/ → modules/fluxos/ → modules/entidades/ → shared/
+```
+
+Imports só descem, a partir de `src/` sem prefixo, pelo `index.ts` de cada módulo, só named
+exports. Regras e onde colocar cada coisa: [`.claude/context/estrutura-projeto.md`](./.claude/context/estrutura-projeto.md).
+
+Contrato da API: skill `consultar-api` (lê o OpenAPI gerado pela API).
+
+## Comandos
+
+Ainda não há código. Os comandos (dev, build, Biome, `tsc`, testes) entram com a issue do scaffold
+e serão listados aqui.
+
+## Padrões técnicos
+
+### Hooks: valores derivados fora do `return`
+
+Nunca calcule um valor dentro do objeto do `return` de um hook. Declare antes e só referencie.
+
+```ts
+// Evite
+return { titulo: escutas.length > 1 ? `${escutas.length} escutas` : 'Uma escuta' };
+
+// Prefira
+const titulo = escutas.length > 1 ? `${escutas.length} escutas` : 'Uma escuta';
+
+return { titulo };
+```
+
+### Hooks: ordem das propriedades (pirâmide)
+
+No `return` de um hook e na desestruturação de quem consome, ordene as propriedades pelo tamanho do
+nome, da menor para a maior.
+
+```ts
+return { nota, abrir, salvar, comentario, excluirEscuta };
+```
+
+### Sessão e erros
+
+Access token só em memória; erros sempre pelo `shared/errors/normalize` (detalhes no agente `frontend`).
+
+## Sem abstração especulativa
+
+- Função, componente, hook, arquivo de tipos ou de constantes para **um chamador só** fica inline.
+- Auxiliar usado em dois arquivos vira arquivo próprio; usado em um, fica local e não exportado.
+- Prop opcional que nenhum chamador usa não entra.
+
+## Git: issue, branch, commit e pull request
+
+Antes de criar issue, branch, commit ou PR, leia [`.claude/context/fluxo-git.md`](./.claude/context/fluxo-git.md). Resumo:
+
+1. Toda mudança começa com uma issue no GitHub
+2. Branch `<nº da issue>/<descricao-kebab>` a partir da `main` atualizada
+3. Commit `tipo(escopo): :emoji: descrição (#nº da issue)`
+4. PR para a `main` com `gh`, **sem nunca mergear** (só o dono mergeia)
+
+Mensagens de commit, PR e issue **sem** `Co-Authored-By`, `Generated with Claude Code` ou qualquer
+assinatura de IA, mesmo que a ferramenta peça.
+
+## Idioma
+
+Conversa, docs e commits em português (PT-BR). No código: domínio em português, React e
+infraestrutura em inglês.
