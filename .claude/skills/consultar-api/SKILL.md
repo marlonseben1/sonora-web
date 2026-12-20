@@ -6,7 +6,7 @@ description: Consulta o contrato das rotas da sonora-api (OpenAPI gerado pelo sw
 # Consultar API (OpenAPI)
 
 O contrato da API é **gerado do código Go** e fica em
-`sonora-api/docs/swagger/swagger.json`. Não leia o arquivo inteiro: use o script, que devolve só o
+`sonora-api/docs/swagger/openapi.json`. Não leia o arquivo inteiro: use o script, que devolve só o
 trecho necessário.
 
 ```bash
@@ -25,7 +25,7 @@ Opção: `--profundidade <n>` (níveis de schemas aninhados expandidos, padrão 
 ## De onde vem o contrato
 
 1. `SONORA_OPENAPI`, se definida: caminho de arquivo ou URL (ex.: a API rodando em dev).
-2. Senão, `../sonora-api/docs/swagger/swagger.json` (os dois repos lado a lado).
+2. Senão, `../sonora-api/docs/swagger/openapi.json` (os dois repos lado a lado).
 
 Se nenhum dos dois existir (a API ainda não gera o contrato), a fonte é
 `sonora-api/docs/api-05-endpoints.md`. Avise o usuário em vez de inventar a rota.

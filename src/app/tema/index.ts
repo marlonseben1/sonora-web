@@ -1,0 +1,1 @@
+export { tema } from './tema';

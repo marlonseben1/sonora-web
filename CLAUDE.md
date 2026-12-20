@@ -9,7 +9,8 @@ e usado também no desktop. A pessoa entra com Google, registra os álbuns que e
 meia em meia estrela e comentário, monta um top 4 e vê tudo num diário. A API em Go fica no
 repositório separado `sonora-api`; um app Flutter vem depois.
 
-Estado: **scaffold** (Vite + React + TypeScript, Biome com a regra de camadas, husky e CI). Cada
+Estado: scaffold e **Entrar + sessão** (login com Google, sessão restaurada pelo cookie, rotas de
+logado e deslogado, tema do MUI). Meu perfil e Primeiro acesso ainda são telas provisórias. Cada
 biblioteca entra só na issue que a usa.
 
 ## Documentação
@@ -58,7 +59,8 @@ Contrato da API: skill `consultar-api` (lê o OpenAPI gerado pela API).
 ## Comandos
 
 Primeira vez: Node 24 e `corepack enable` (o pnpm vem do campo `packageManager`), depois
-`pnpm install`, que também liga o hook de pre-commit. A API roda à parte (`sonora-api`, `make dev`).
+`pnpm install`, que também liga o hook de pre-commit, e `cp .env.example .env`. A API roda à parte
+(`sonora-api`, `make dev`), com o `SITE_URL` dela apontando para `http://localhost:5173`.
 
 | Comando          | O que faz                                                             |
 | ---------------- | --------------------------------------------------------------------- |
@@ -68,6 +70,11 @@ Primeira vez: Node 24 e `corepack enable` (o pnpm vem do campo `packageManager`)
 | `pnpm typecheck` | `tsc -b`                                                              |
 | `pnpm lint`      | Biome (lint, formatação e regra de imports por camada)                |
 | `pnpm format`    | Biome corrigindo o que dá                                             |
+| `pnpm api:tipos` | Gera `src/shared/api/openapi.ts` do `../sonora-api/docs/swagger/openapi.json` |
+
+Rode `pnpm api:tipos` quando o contrato da API mudar e commite o arquivo gerado (o CI não tem o repo
+da API). Ele roda o `openapi-typescript` pelo `pnpm dlx` com o TypeScript 5, porque a ferramenta usa a
+API JavaScript do TypeScript, que o TS 7 do projeto não tem.
 
 O pre-commit roda o Biome nos arquivos do commit. O CI (`.github/workflows/ci.yml`) roda Biome,
 `tsc` e build em todo PR para a `main` e em push na `main`.
@@ -96,6 +103,11 @@ nome, da menor para a maior.
 ```ts
 return { nota, abrir, salvar, comentario, excluirEscuta };
 ```
+
+### Textos
+
+Nenhum texto de interface direto no JSX: cada container ou módulo com texto tem um `textos.ts` com um
+objeto `<Nome>Textos` (`EntrarTextos`, `ErrosTextos`). Sem biblioteca de i18n por enquanto.
 
 ### Sessão e erros
 

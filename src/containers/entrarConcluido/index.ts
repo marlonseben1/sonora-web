@@ -1,0 +1,1 @@
+export { EntrarConcluido } from './entrarConcluido';

@@ -105,7 +105,7 @@ Regras: corpo ≥ 16 px no celular (evita zoom do iOS em campos), altura de linh
 | `BarraNavegacao` | `app/layouts` | Barra inferior (celular) e barra lateral fixa de 248 px a partir de `md`: marca, botão primário "Registrar escuta", Perfil, Diário, usuário no rodapé |
 | `LayoutLogado` | `app/layouts` | Barra + área de conteúdo (máx. 1080 px; variante estreita de 680 px). Duas colunas via `Grid` a partir de `md` |
 
-**Porte para o MUI**: os tokens viram `createTheme` (palette, typography, shape, spacing, components overrides) em `src/app/tema/`. Componentes do MUI são usados diretamente quando servem (Button, TextField, Dialog, Skeleton); o que for só nosso fica nos lugares da tabela acima.
+**Porte para o MUI**: os tokens viram `createTheme` (palette, typography, shape, spacing, components overrides) em `src/app/tema/`. `spacing: 4`, então `theme.spacing(n)` é `4n` px e segue a escala acima (`p: 4` = 16 px). Cada token entra no tema quando a primeira tela o usa. Componentes do MUI são usados diretamente quando servem (Button, TextField, Dialog, Skeleton); o que for só nosso fica nos lugares da tabela acima.
 
 ## 6. Guidelines de UI para o Claude (vai para o `CLAUDE.md` do `sonora-web`)
 

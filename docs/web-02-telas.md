@@ -6,7 +6,7 @@
 |---|---|---|
 | **Carregando (primeira carga)** | Abrir uma tela pela primeira vez | Esqueleto com o formato da tela (como o "10 · Feed carregando" do protótipo) |
 | **Carregando (ação)** | Salvar escuta, salvar perfil | Botão em estado "Salvando…" com indicador, desabilitado, com o disco girando |
-| **Tela cheia** | Entrar, concluir primeiro acesso | Disco girando no centro |
+| **Bloqueio de tela** | Abrir o site (sessão), entrar, concluir primeiro acesso | Disco girando no centro, **por cima da tela atual** com o fundo escurecido (`Loading` de `shared/ui`); nunca uma tela separada |
 | **Vazio** | Diário sem escutas, perfil novo, busca sem resultado, top 4 vazio | Mensagem de estado: ilustração/ícone, título, uma frase e **uma ação** |
 | **Sem conexão** | Requisição falhou por rede | **Tela inteira** com "Tentar de novo" (como o "15 · Sem conexão"). Se já havia dado na tela, mantém o dado e mostra um aviso no topo |
 | **Erro geral** | 5xx ou erro inesperado | **Tela inteira** com "Tentar de novo" e "Voltar ao início" (como o "16 · Algo deu errado") |
@@ -35,7 +35,8 @@
 ```
 
 - ✅ Sem Feed no MVP. A barra tem 3 itens: inferior no celular, lateral fixa no desktop (ver seção 4).
-- Rotas do site: `/entrar`, `/primeiro-acesso`, `/` (meu perfil), `/adicionar`, `/album/:mbid`, `/diario`, `/perfil/editar`, `/conta`, `/@:nomeUsuario`.
+- Rotas do site: `/entrar`, `/entrar/concluido` (a API volta para ela depois do Google; leva ao `voltarPara` ou a `/`), `/primeiro-acesso`, `/` (meu perfil), `/adicionar`, `/album/:mbid`, `/diario`, `/perfil/editar`, `/conta`, `/@:nomeUsuario`. Rota que não existe leva a `/`.
+- As rotas só aparecem depois de o site tentar voltar à sessão pelo cookie (disco girando enquanto isso): sem sessão, as de logado levam a `/entrar` (com `voltarPara`, menos depois de Sair); logado, `/entrar` leva a `/`; com o primeiro acesso pendente, só `/primeiro-acesso`.
 - Logado abrindo `/@seu-proprio-usuario` vê o próprio perfil com o botão Editar.
 
 ## 3. Telas
@@ -104,6 +105,7 @@
 
 ### J. Conta
 - Sair, sair de todos os dispositivos.
+  - Sair só acaba a sessão quando a API confirma (só ela apaga o cookie). Se falhar, toast "Não foi possível sair agora" (com o motivo embaixo) e a pessoa continua logada para tentar de novo.
 - Exportar meus dados (JSON baixado na hora).
 - Excluir conta (texto explicando a carência e o que é apagado; confirmação digitando o nome de usuário).
 - Links: Termos de Uso, Política de Privacidade, sobre o MusicBrainz/Cover Art Archive.

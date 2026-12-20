@@ -12,6 +12,7 @@ Precisa de Node 24 e da [API](https://github.com/marlonseben1/sonora-api) rodand
 ```bash
 corepack enable
 pnpm install
+cp .env.example .env
 pnpm dev        # http://localhost:5173
 ```
 
