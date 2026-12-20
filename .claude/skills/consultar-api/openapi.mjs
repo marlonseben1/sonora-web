@@ -13,7 +13,7 @@ const AJUDA = `Uso: node .claude/skills/consultar-api/openapi.mjs <comando>
   schema <Nome>                         um schema e os que ele referencia
 
 Opções: --profundidade <n> (schemas aninhados expandidos, padrão 2)
-Fonte: SONORA_OPENAPI (arquivo ou URL) ou ../sonora-api/docs/swagger/swagger.json`;
+Fonte: SONORA_OPENAPI (arquivo ou URL) ou ../sonora-api/docs/swagger/openapi.json`;
 
 const args = process.argv.slice(2);
 const opcao = (nome) => {
@@ -52,7 +52,7 @@ if (!comandos[comando]) {
 comandos[comando](resto);
 
 async function carregarSpec() {
-  const fonte = process.env.SONORA_OPENAPI ?? resolve(process.cwd(), '../sonora-api/docs/swagger/swagger.json');
+  const fonte = process.env.SONORA_OPENAPI ?? resolve(process.cwd(), '../sonora-api/docs/swagger/openapi.json');
   try {
     if (/^https?:\/\//.test(fonte)) {
       const resposta = await fetch(fonte);

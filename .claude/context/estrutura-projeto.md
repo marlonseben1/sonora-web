@@ -23,7 +23,7 @@ app/ → containers/ → modules/fluxos/ → modules/entidades/ → shared/
 
 - **Entidades**: `sessao`, `catalogo`, `usuario`
 - **Fluxos**: `escutas`, `perfil`
-- **Containers**: `entrar`, `primeiroAcesso`, `perfil`, `perfilOutro`, `adicionar`, `album`,
+- **Containers**: `entrar`, `entrarConcluido`, `primeiroAcesso`, `perfil`, `perfilOutro`, `adicionar`, `album`,
   `diario`, `editarPerfil`, `conta`
 
 `shared/` nunca importa de `modules/`. Uma entidade nunca importa um fluxo. Na dúvida se um
@@ -37,6 +37,7 @@ entidade.**
 | Uma tela, rota ou layout de página | `containers/` (layouts em `app/layouts`) |
 | Estado só da tela (aba ativa, filtro aberto) | `containers/` |
 | Chamada à API, query, store, regra | `modules/<nivel>/<dominio>/` |
+| Texto de interface | `textos.ts` do container ou módulo que o mostra |
 | Componente ou dialog de um domínio | `modules/<nivel>/<dominio>/pecas/` |
 | Algo genérico usado por **dois ou mais** módulos | `shared/` (pasta pelo que faz: `ui/loading`, `errors`…) |
 | Algo que conhece vários módulos (carregar dados após login, reset de stores) | `app/` |
