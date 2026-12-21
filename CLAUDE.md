@@ -106,8 +106,9 @@ return { nota, abrir, salvar, comentario, excluirEscuta };
 
 ### Textos
 
-Nenhum texto de interface direto no JSX: cada container ou módulo com texto tem um `textos.ts` com um
-objeto `<Nome>Textos` (`EntrarTextos`, `ErrosTextos`). Sem biblioteca de i18n por enquanto.
+Nenhum texto de interface direto no JSX: cada container ou módulo com texto tem um `<nome>.static.ts`
+(nome da pasta) com um objeto `<Nome>Textos` (`entrar.static.ts` → `EntrarTextos`). Sem biblioteca de
+i18n por enquanto.
 
 ### Sessão e erros
 

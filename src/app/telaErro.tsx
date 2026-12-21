@@ -1,6 +1,6 @@
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { normalize } from 'shared/errors';
-import { AppTextos } from './textos';
+import { AppTextos } from './app.static';
 
 type Props = { erro: unknown; tentarDeNovo: () => void };
 

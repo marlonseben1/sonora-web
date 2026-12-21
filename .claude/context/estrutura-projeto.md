@@ -37,7 +37,7 @@ entidade.**
 | Uma tela, rota ou layout de página | `containers/` (layouts em `app/layouts`) |
 | Estado só da tela (aba ativa, filtro aberto) | `containers/` |
 | Chamada à API, query, store, regra | `modules/<nivel>/<dominio>/` |
-| Texto de interface | `textos.ts` do container ou módulo que o mostra |
+| Texto de interface | `<nome>.static.ts` do container ou módulo que o mostra (`entrar.static.ts` → `EntrarTextos`) |
 | Componente ou dialog de um domínio | `modules/<nivel>/<dominio>/pecas/` |
 | Algo genérico usado por **dois ou mais** módulos | `shared/` (pasta pelo que faz: `ui/loading`, `errors`…) |
 | Algo que conhece vários módulos (carregar dados após login, reset de stores) | `app/` |

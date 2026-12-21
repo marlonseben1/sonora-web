@@ -1,6 +1,6 @@
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { useSair } from 'modules/entidades/sessao';
-import { PrimeiroAcessoTextos } from './textos';
+import { PrimeiroAcessoTextos } from './primeiroAcesso.static';
 
 // Provisória: a API manda quem ainda não escolheu o nome de usuário para cá.
 export const PrimeiroAcesso = () => {

@@ -2,7 +2,7 @@ import { alpha, Box } from '@mui/material';
 import { useEffect } from 'react';
 import { create } from 'zustand';
 import { DiscoLoading } from './discoLoading';
-import { LoadingTextos } from './textos';
+import { LoadingTextos } from './loading.static';
 
 // Pilha de bloqueios: a tela fica bloqueada enquanto houver pelo menos um aberto.
 const LoadingStore = create<{ abertos: number }>()(() => ({ abertos: 0 }));

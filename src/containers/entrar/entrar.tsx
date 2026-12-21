@@ -1,7 +1,7 @@
 import { Alert, Box, Button, Stack, Typography } from '@mui/material';
 import { Sessao } from 'modules/entidades/sessao';
 import { useSearchParams } from 'react-router';
-import { EntrarTextos } from './textos';
+import { EntrarTextos } from './entrar.static';
 
 type CodigoErro = keyof typeof EntrarTextos.erros;
 
