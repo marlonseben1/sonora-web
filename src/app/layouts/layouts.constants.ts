@@ -1,0 +1,3 @@
+export const ALTURA_BARRA_INFERIOR = 72;
+export const LARGURA_BARRA_LATERAL = 248;
+export const LARGURA_MAX_CONTEUDO = 1080;

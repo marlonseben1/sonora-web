@@ -1,10 +1,14 @@
+import { Conta } from 'containers/conta';
+import { EmBreve } from 'containers/emBreve';
 import { Entrar } from 'containers/entrar';
 import { EntrarConcluido } from 'containers/entrarConcluido';
 import { Onboarding } from 'containers/onboarding';
 import { Perfil } from 'containers/perfil';
+import { PerfilPublico } from 'containers/perfilPublico';
 import { createBrowserRouter, Navigate } from 'react-router';
 import { ROTA_ONBOARDING } from './app.constants';
 import { SessaoVerificada, SoDeslogado, SoLogado } from './guardas';
+import { LayoutLogado } from './layouts';
 
 export const rotas = createBrowserRouter([
   {
@@ -19,7 +23,24 @@ export const rotas = createBrowserRouter([
         element: <SoLogado />,
         children: [
           { path: ROTA_ONBOARDING, element: <Onboarding /> },
-          { path: '/', element: <Perfil /> },
+          {
+            element: <LayoutLogado />,
+            children: [
+              { path: '/', element: <Perfil /> },
+              // As rotas fixas ganham da dinâmica: só o que sobrar cai aqui (`/@usuario`).
+              { path: '/:perfil', element: <PerfilPublico /> },
+              { path: '/adicionar', element: <EmBreve /> },
+              { path: '/diario', element: <EmBreve /> },
+            ],
+          },
+          {
+            element: <LayoutLogado sub />,
+            children: [
+              { path: '/album/:mbid', element: <EmBreve /> },
+              { path: '/perfil/editar', element: <EmBreve /> },
+              { path: '/conta', element: <Conta /> },
+            ],
+          },
         ],
       },
       { path: '*', element: <Navigate to="/" replace /> },

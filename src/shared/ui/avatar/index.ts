@@ -1,0 +1,1 @@
+export { AvatarInicial } from './avatarInicial';

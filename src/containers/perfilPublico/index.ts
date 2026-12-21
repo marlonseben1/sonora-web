@@ -1,0 +1,1 @@
+export { PerfilPublico } from './perfilPublico';
