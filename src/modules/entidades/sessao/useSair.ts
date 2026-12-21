@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { normalize } from 'shared/errors';
 import { Notify } from 'shared/ui/notify';
 import { Sessao } from './sessao';
-import { SessaoTextos } from './textos';
+import { SessaoTextos } from './sessao.static';
 
 /** Botão Sair: trava enquanto a API responde; se falhar, avisa e a sessão continua. */
 export const useSair = () => {

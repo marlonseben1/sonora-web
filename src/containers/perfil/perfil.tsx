@@ -1,7 +1,7 @@
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { useSair } from 'modules/entidades/sessao';
 import { UsuarioQuery } from 'modules/entidades/usuario';
-import { PerfilTextos } from './textos';
+import { PerfilTextos } from './perfil.static';
 
 // Provisória: confirma que a sessão funciona até a tela Meu perfil existir.
 export const Perfil = () => {

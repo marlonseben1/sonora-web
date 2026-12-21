@@ -23,7 +23,7 @@ app/ → containers/ → modules/fluxos/ → modules/entidades/ → shared/
 
 - **Entidades**: `sessao`, `catalogo`, `usuario`
 - **Fluxos**: `escutas`, `perfil`
-- **Containers**: `entrar`, `entrarConcluido`, `primeiroAcesso`, `perfil`, `perfilOutro`, `adicionar`, `album`,
+- **Containers**: `entrar`, `entrarConcluido`, `onboarding`, `perfil`, `perfilOutro`, `adicionar`, `album`,
   `diario`, `editarPerfil`, `conta`
 
 `shared/` nunca importa de `modules/`. Uma entidade nunca importa um fluxo. Na dúvida se um
@@ -36,8 +36,12 @@ entidade.**
 |---|---|
 | Uma tela, rota ou layout de página | `containers/` (layouts em `app/layouts`) |
 | Estado só da tela (aba ativa, filtro aberto) | `containers/` |
+| Constante ou enum | `<nome>.constants.ts` ao lado de quem usa, mesmo com um consumidor; de um domínio, que outras telas do domínio vão usar, no `<dominio>.constants.ts` do módulo |
+| Tipo | `<nome>.types.ts` ao lado do dono, mesmo com um consumidor (menos o apelido local de um tipo da API) |
+| Regras de formulário | `<nome>.rules.ts` com `createRule`/`composeRules` de `shared/rules` (objeto `<Nome>Rules`) |
+| Lógica de uma tela (formulário, estado, chamadas) | hook `use<Tela>` no container (`containers/onboarding/useOnboarding.ts`); o componente só monta a tela |
 | Chamada à API, query, store, regra | `modules/<nivel>/<dominio>/` |
-| Texto de interface | `textos.ts` do container ou módulo que o mostra |
+| Texto de interface | `<nome>.static.ts` do container ou módulo que o mostra (`entrar.static.ts` → `EntrarTextos`) |
 | Componente ou dialog de um domínio | `modules/<nivel>/<dominio>/pecas/` |
 | Algo genérico usado por **dois ou mais** módulos | `shared/` (pasta pelo que faz: `ui/loading`, `errors`…) |
 | Algo que conhece vários módulos (carregar dados após login, reset de stores) | `app/` |
@@ -78,6 +82,7 @@ isso fica para a revisão.
 | `shared/ui/estados` | Vazio, sem conexão, erro, não encontrado, esqueletos |
 | `shared/errors` | `normalize(erro)` → `{ title, description, kind, recognized, statusCode, payload }` a partir do envelope `{ erro: { codigo, mensagem, tipo, campos } }` |
 | `shared/lib` | Cliente axios (interceptor: erro vira `Error` com `statusCode`, 401 chama o handler de sessão) e `queryClient` |
-| `shared/queries` | `createQuery` (TanStack Query) |
+| `shared/rules` | `createRule(nome, regra)` e `composeRules([...])` para as `rules` do React Hook Form |
+| `shared/queries` | `createQuery` (TanStack Query): `useX(params, { enabled })` e `useX.queryKey(params)` |
 
 Cada peça só nasce quando a primeira tela precisar dela.

@@ -1,6 +1,6 @@
 import type { components } from 'shared/api';
 import { ErroHttp } from 'shared/lib';
-import { ErrosTextos } from './textos';
+import { ErrosTextos } from './errors.static';
 
 type CorpoErro = components['schemas']['RespostaErro'];
 
