@@ -48,5 +48,30 @@ export const tema = createTheme({
       defaultProps: { disableElevation: true },
       styleOverrides: { root: { minHeight: 48 } },
     },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          backgroundColor: theme.palette.background.paper,
+          minHeight: 50,
+          '&:hover:not(.Mui-focused):not(.Mui-error) .MuiOutlinedInput-notchedOutline':
+            { borderColor: theme.palette.divider },
+        }),
+        notchedOutline: ({ theme }) => ({ borderColor: theme.palette.divider }),
+        input: { fontSize: '1rem' },
+      },
+    },
+    // Rótulo acima do campo (o papel "rotulo" do design system).
+    MuiFormLabel: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          fontSize: '0.8125rem',
+          fontWeight: 600,
+          color: theme.palette.text.secondary,
+        }),
+      },
+    },
+    MuiFormHelperText: {
+      styleOverrides: { root: { marginInline: 0, fontSize: '0.78rem' } },
+    },
   },
 });

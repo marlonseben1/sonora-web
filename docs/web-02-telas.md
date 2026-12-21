@@ -6,7 +6,7 @@
 |---|---|---|
 | **Carregando (primeira carga)** | Abrir uma tela pela primeira vez | Esqueleto com o formato da tela (como o "10 · Feed carregando" do protótipo) |
 | **Carregando (ação)** | Salvar escuta, salvar perfil | Botão em estado "Salvando…" com indicador, desabilitado, com o disco girando |
-| **Bloqueio de tela** | Abrir o site (sessão), entrar, concluir primeiro acesso | Disco girando no centro, **por cima da tela atual** com o fundo escurecido (`Loading` de `shared/ui`); nunca uma tela separada |
+| **Bloqueio de tela** | Abrir o site (sessão), entrar, concluir o onboarding | Disco girando no centro, **por cima da tela atual** com o fundo escurecido (`Loading` de `shared/ui`); nunca uma tela separada |
 | **Vazio** | Diário sem escutas, perfil novo, busca sem resultado, top 4 vazio | Mensagem de estado: ilustração/ícone, título, uma frase e **uma ação** |
 | **Sem conexão** | Requisição falhou por rede | **Tela inteira** com "Tentar de novo" (como o "15 · Sem conexão"). Se já havia dado na tela, mantém o dado e mostra um aviso no topo |
 | **Erro geral** | 5xx ou erro inesperado | **Tela inteira** com "Tentar de novo" e "Voltar ao início" (como o "16 · Algo deu errado") |
@@ -22,7 +22,7 @@
 ```
                  ┌─────────── não logado ────────────┐
 /@usuario  ──▶   (sem login) Entrar, depois volta    │
-/entrar    ──▶   Entrar ──Google──▶ (1º acesso?) ──sim──▶ Primeiro acesso
+/entrar    ──▶   Entrar ──Google──▶ (1º acesso?) ──sim──▶ Onboarding
                                        │não                  │
                                        ▼                     ▼
                  ┌──────────── logado (barra inferior / trilho lateral) ───────────┐
@@ -36,7 +36,7 @@
 
 - ✅ Sem Feed no MVP. A barra tem 3 itens: inferior no celular, lateral fixa no desktop (ver seção 4).
 - Rotas do site: `/entrar`, `/entrar/concluido` (a API volta para ela depois do Google; leva ao `voltarPara` ou a `/`), `/primeiro-acesso`, `/` (meu perfil), `/adicionar`, `/album/:mbid`, `/diario`, `/perfil/editar`, `/conta`, `/@:nomeUsuario`. Rota que não existe leva a `/`.
-- As rotas só aparecem depois de o site tentar voltar à sessão pelo cookie (disco girando enquanto isso): sem sessão, as de logado levam a `/entrar` (com `voltarPara`, menos depois de Sair); logado, `/entrar` leva a `/`; com o primeiro acesso pendente, só `/primeiro-acesso`.
+- As rotas só aparecem depois de o site tentar voltar à sessão pelo cookie (disco girando enquanto isso): sem sessão, as de logado levam a `/entrar` (com `voltarPara`, menos depois de Sair); logado, `/entrar` leva a `/`; com o onboarding pendente, só `/primeiro-acesso` (a rota do onboarding; o nome vem da API), guardando a página aberta no `voltarPara`; ao concluir, segue para ela (ou `/`).
 - Logado abrindo `/@seu-proprio-usuario` vê o próprio perfil com o botão Editar.
 
 ## 3. Telas
@@ -47,10 +47,13 @@
 - No Safari do iPhone fora do modo instalado: dica "Adicionar à Tela de Início".
 - Erros: Google cancelado (volta sem mensagem), conta em exclusão (entrar cancela a exclusão), erro de rede.
 
-### B. Primeiro acesso (uma tela só)
+### B. Onboarding (uma tela só; na API, "primeiro acesso")
 - Nome de usuário (vem com uma sugestão livre baseada no nome do Google, RF-AUTH-09; verificação de disponibilidade enquanto digita), nome de exibição (vem preenchido com o nome do Google), aceite dos termos e declaração de **18 anos ou mais**.
 - Aviso junto do campo: depois de escolher, o nome de usuário só pode ser trocado de novo em 30 dias.
-- Botão **Começar** → meu perfil vazio.
+- A disponibilidade é consultada 400 ms depois de parar de digitar, só com o formato válido; o resultado fica embaixo do campo ("Verificando…", "Disponível", "Já está em uso", "Esse nome é reservado" ou, se a checagem falhar, "Não foi possível verificar agora").
+- Aceite e 18 anos numa caixa só; **Começar** fica desabilitado até marcar. Termos e Privacidade ainda sem link (entram junto com as páginas).
+- Botão **Começar** → meu perfil vazio (ou o `voltarPara`). Nome que ficou em uso no meio do caminho volta como erro no campo. Começar trava enquanto envia.
+- **Sair** discreto embaixo de Começar, para quem entrou com a conta Google errada (mesma regra do Sair da Conta).
 
 ### C. Meu perfil
 - Cabeçalho: avatar com a inicial, nome de exibição, `@usuario`, bio, botões **Editar perfil** e **Compartilhar**.
@@ -62,7 +65,7 @@
 ### D. Perfil de outra pessoa `/@usuario` (só logado)
 - Igual ao C, só leitura: sem Editar, com **Compartilhar**, com a barra de navegação normal.
 - Diário da pessoa em `/@usuario/diario` (mesma lista do H, sem editar).
-- Não logado: vai para **Entrar** e, depois do login (e do primeiro acesso, se for conta nova), volta para o perfil do link.
+- Não logado: vai para **Entrar** e, depois do login (e do onboarding, se for conta nova), volta para o perfil do link.
 - Não encontrado: estado "Perfil não encontrado".
 
 ### E. Adicionar / busca
@@ -126,7 +129,7 @@ Vale a partir de **900 px** de largura (o `md` do MUI). Abaixo disso é a versã
 | Tela | Desktop |
 |---|---|
 | A. Entrar | Duas colunas: disco à esquerda; nome, texto e "Continuar com Google" à direita. Sem a dica do iPhone |
-| B. Primeiro acesso | Coluna estreita, centralizada na altura, sem barra lateral |
+| B. Onboarding | Coluna estreita, centralizada na altura, sem barra lateral |
 | C. Meu perfil / D. Perfil de outra pessoa | Coluna esquerda (até 360 px): cabeçalho, ações, top 4, notas. Coluna direita: escutas recentes em grade (8 no desktop, 6 no celular). Os dois com a barra lateral |
 | E. Adicionar | Coluna estreita. No modo "Escolher álbum" do top 4 a barra lateral aparece com Perfil marcado |
 | F. Álbum | Esquerda: capa grande, título, artista, "Registrar escuta". Direita: suas escutas e faixas. Barra lateral marca a origem (Perfil, Diário ou Registrar escuta) |

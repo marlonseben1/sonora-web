@@ -14,10 +14,10 @@ Cada pacote entra **no commit que o usa pela primeira vez**, não num scaffold c
 | Rotas | `react-router` | Primeira tela |
 | UI | `@mui/material` + `@emotion/react` + `@emotion/styled`, **tema próprio** | Primeira tela |
 | Estado de UI/domínio | Zustand | Primeira store (sessão) |
-| Estado do servidor | TanStack Query (`createQuery` em `shared/queries`, sem `useMutation`). Padrões: repete só falha de rede ou 5xx (até 2 vezes), não recarrega ao voltar à aba e falha na hora quando está offline (`networkMode: 'always'`), para a tela mostrar "Sem conexão" | Primeira chamada à API |
+| Estado do servidor | TanStack Query (`createQuery` em `shared/queries`, sem `useMutation`; com parâmetro, cada valor tem o seu cache, e `queryKey(params)` dá a chave para as escritas atualizarem o cache com o que a API devolveu). Padrões: repete só falha de rede ou 5xx (até 2 vezes), não recarrega ao voltar à aba e falha na hora quando está offline (`networkMode: 'always'`), para a tela mostrar "Sem conexão" | Primeira chamada à API |
 | HTTP | axios (interceptor + `shared/errors/normalize`) + tipos gerados do OpenAPI da API (`openapi-typescript`, pelo `pnpm api:tipos`) | Primeira chamada à API |
 | Fontes | `@fontsource/space-grotesk` e `@fontsource-variable/inter` (servidas pelo site, sem Google Fonts) | Primeira tela |
-| Formulários | React Hook Form + `rules` (sem zod/yup) | Primeiro acesso / Editar perfil |
+| Formulários | React Hook Form + `rules` (sem zod/yup), com `createRule`/`composeRules` de `shared/rules` no `<tela>.rules.ts` | Onboarding / Editar perfil |
 | Datas | dayjs (locale pt-br) | Diário e Registrar escuta |
 | Toasts | `sonner` (via `Notify` em `shared/ui`) | Primeiro feedback de ação |
 | PWA | `vite-plugin-pwa` (manifest + service worker) | Antes do primeiro teste no celular |
@@ -34,7 +34,7 @@ sonora-web/
 ├── src/
 │   ├── app/                     # rotas, layouts, providers, configurarDependencias.ts,
 │   │                            #   carregamento após login, reset das stores
-│   ├── containers/              # telas: entrar, entrarConcluido, primeiroAcesso, perfil, perfilOutro,
+│   ├── containers/              # telas: entrar, entrarConcluido, onboarding, perfil, perfilOutro,
 │   │                            #   adicionar, album, diario, editarPerfil, conta
 │   ├── modules/
 │   │   ├── entidades/
@@ -45,7 +45,7 @@ sonora-web/
 │   │       ├── escutas/         # registrar, editar, excluir, NotaEstrelas, diário
 │   │       └── perfil/          # cabeçalho, estatísticas, perfil de outra pessoa
 │   └── shared/                  # ui (loading, dialogs, notify, estados), lib (axios, queryClient),
-│                                #   api (tipos gerados do OpenAPI), errors, queries, utils
+│                                #   api (tipos gerados do OpenAPI), errors, queries, rules, utils
 ├── public/                      # ícones da PWA
 ├── Dockerfile                   # build em Node → nginx
 ├── deploy/nginx.conf

@@ -9,8 +9,9 @@ e usado também no desktop. A pessoa entra com Google, registra os álbuns que e
 meia em meia estrela e comentário, monta um top 4 e vê tudo num diário. A API em Go fica no
 repositório separado `sonora-api`; um app Flutter vem depois.
 
-Estado: scaffold e **Entrar + sessão** (login com Google, sessão restaurada pelo cookie, rotas de
-logado e deslogado, tema do MUI). Meu perfil e Primeiro acesso ainda são telas provisórias. Cada
+Estado: scaffold, **Entrar + sessão** (login com Google, sessão restaurada pelo cookie, rotas de
+logado e deslogado, tema do MUI) e **Onboarding** (nome de usuário com checagem de
+disponibilidade, nome de exibição e aceite dos termos). Meu perfil ainda é uma tela provisória. Cada
 biblioteca entra só na issue que a usa.
 
 ## Documentação
@@ -110,13 +111,33 @@ Nenhum texto de interface direto no JSX: cada container ou módulo com texto tem
 (nome da pasta) com um objeto `<Nome>Textos` (`entrar.static.ts` → `EntrarTextos`). Sem biblioteca de
 i18n por enquanto.
 
+### Arquivos por sufixo
+
+Ao lado do dono, com o nome da pasta: `<nome>.static.ts` (textos e dados fixos de UI),
+`<nome>.constants.ts` (constantes e enums, valores em runtime), `<nome>.types.ts` (tipos) e
+`<nome>.rules.ts` (regras de formulário), mesmo com um consumidor só. Constante de um domínio, que
+outras telas do domínio vão usar, fica no `<dominio>.constants.ts` do módulo (`usuario.constants.ts`:
+formato do nome de usuário, para o onboarding e o editar perfil).
+
+### Regras de formulário
+
+React Hook Form com `rules` (sem zod/yup). Cada regra é um `createRule(nome, (valor) => mensagem |
+undefined)` de `shared/rules`, e `composeRules([...])` junta as de um campo. As regras da tela ficam
+num objeto `<Nome>Rules` no `<nome>.rules.ts` (`rules={OnboardingRules.nomeUsuario}`), com as
+mensagens do `.static.ts`.
+
 ### Sessão e erros
 
 Access token só em memória; erros sempre pelo `shared/errors/normalize` (detalhes no agente `frontend`).
 
 ## Sem abstração especulativa
 
-- Função, componente, hook, arquivo de tipos ou de constantes para **um chamador só** fica inline.
+- Função, componente ou hook para **um chamador só** fica inline. Constantes e tipos de uma tela ou
+  módulo não: vão no `.constants.ts` e no `.types.ts` mesmo com um consumidor (veja "Arquivos por
+  sufixo"); só o apelido local de um tipo da API (`type Conta = components['schemas']['Conta']`)
+  fica no arquivo que o usa.
+  Exceção: tela com lógica (estado, formulário, chamadas à API) tem o seu hook `use<Tela>` no
+  próprio container (`containers/onboarding/useOnboarding.ts`), e o componente só monta a tela.
 - Auxiliar usado em dois arquivos vira arquivo próprio; usado em um, fica local e não exportado.
 - Prop opcional que nenhum chamador usa não entra.
 

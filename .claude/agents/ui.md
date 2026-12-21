@@ -39,7 +39,7 @@ são componente próprio (`NotaEstrelas`), por causa da meia estrela.
 - Celular: barra inferior (Perfil, Adicionar, Diário). Desktop: barra lateral fixa de 248 px com a
   marca, botão "Registrar escuta", Perfil, Diário e o usuário no rodapé.
 - Duas colunas no desktop em Perfil, Álbum, Editar perfil e Entrar; coluna estreita (680 px) em
-  Diário, Adicionar, Primeiro acesso e Conta.
+  Diário, Adicionar, Onboarding e Conta.
 - Registrar escuta: folha de baixo no celular, `Dialog` centralizado de até 480 px no desktop.
 - `env(safe-area-inset-*)` na barra inferior e nas folhas.
 
