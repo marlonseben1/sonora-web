@@ -1,0 +1,1 @@
+export { LayoutLogado } from './layoutLogado';

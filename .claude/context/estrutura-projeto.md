@@ -8,7 +8,7 @@ Plano completo em `docs/web-01-arquitetura.md`.
 ```
 src/
   app/          bootstrap: rotas, layouts, providers, configurarDependencias, carregamento após login, reset das stores
-  containers/   telas: montam as peças dos módulos
+  containers/   telas: montam os componentes dos módulos
   modules/      tudo de um domínio: api, queries, store, regras, componentes, dialogs
     entidades/  dados base que os fluxos consomem
     fluxos/     processos do produto
@@ -23,10 +23,12 @@ app/ → containers/ → modules/fluxos/ → modules/entidades/ → shared/
 
 - **Entidades**: `sessao`, `catalogo`, `usuario`
 - **Fluxos**: `escutas`, `perfil`
-- **Containers**: `entrar`, `entrarConcluido`, `onboarding`, `perfil`, `perfilOutro`, `adicionar`, `album`,
-  `diario`, `editarPerfil`, `conta`
+- **Containers**: `entrar`, `entrarConcluido`, `onboarding`, `perfil`, `perfilPublico`, `adicionar`, `album`,
+  `diario`, `editarPerfil`, `conta` (e o provisório `emBreve`, nas rotas cujas telas ainda não existem)
 
-`shared/` nunca importa de `modules/`. Uma entidade nunca importa um fluxo. Na dúvida se um
+`shared/` nunca importa de `modules/`. Uma entidade nunca importa um fluxo. Entre fluxos, só
+**`perfil → escutas`** (o perfil mostra as estrelas e as notas das escutas, pelo `index.ts`);
+`escutas` nunca importa `perfil`. Na dúvida se um
 domínio é entidade ou fluxo: **se é consumido por vários fluxos e não depende de nenhum, é
 entidade.**
 
@@ -38,11 +40,13 @@ entidade.**
 | Estado só da tela (aba ativa, filtro aberto) | `containers/` |
 | Constante ou enum | `<nome>.constants.ts` ao lado de quem usa, mesmo com um consumidor; de um domínio, que outras telas do domínio vão usar, no `<dominio>.constants.ts` do módulo |
 | Tipo | `<nome>.types.ts` ao lado do dono, mesmo com um consumidor (menos o apelido local de um tipo da API) |
+| Estilo (`sx`) de um componente | `<nome>.styles.ts` ao lado, objeto `<Nome>Styles` (`barraNavegacao.styles.ts`); o que depende de prop vira função; o `.tsx` não tem estilo solto |
+| Função auxiliar pura (calcula, formata, sem estado) | `<nome>.utils.ts` ao lado de quem usa, mesmo com um consumidor (`capaAlbum.utils.ts` → `getCorDoMbid`) |
 | Regras de formulário | `<nome>.rules.ts` com `createRule`/`composeRules` de `shared/rules` (objeto `<Nome>Rules`) |
-| Lógica de uma tela (formulário, estado, chamadas) | hook `use<Tela>` no container (`containers/onboarding/useOnboarding.ts`); o componente só monta a tela |
+| Lógica de um componente (estado, efeitos, refs, queries, chamadas, decisões) | hook próprio `use<Componente>.ts` ao lado dele, de container ou de módulo (`useOnboarding.ts`, `useCapaAlbum.ts`); o componente só monta a tela, nunca tem lógica |
 | Chamada à API, query, store, regra | `modules/<nivel>/<dominio>/` |
 | Texto de interface | `<nome>.static.ts` do container ou módulo que o mostra (`entrar.static.ts` → `EntrarTextos`) |
-| Componente ou dialog de um domínio | `modules/<nivel>/<dominio>/pecas/` |
+| Componente ou dialog de um domínio | `modules/<nivel>/<dominio>/componentes/` |
 | Algo genérico usado por **dois ou mais** módulos | `shared/` (pasta pelo que faz: `ui/loading`, `errors`…) |
 | Algo que conhece vários módulos (carregar dados após login, reset de stores) | `app/` |
 | Na dúvida | No módulo que usa. Só sobe para `shared/` quando um segundo módulo precisar |
@@ -57,7 +61,7 @@ import { CapaAlbum } from 'modules/entidades/catalogo';
 import { Loading } from 'shared/ui/loading';
 
 // ❌ arquivo interno
-import { CapaAlbum } from 'modules/entidades/catalogo/pecas/capaAlbum/capaAlbum';
+import { CapaAlbum } from 'modules/entidades/catalogo/componentes/capaAlbum/capaAlbum';
 ```
 
 - Importe a partir de `src/`, sem prefixo (`modules/...`, `shared/...`, nunca `src/modules/...` nem `@/`).
@@ -79,7 +83,8 @@ isso fica para a revisão.
 | `shared/ui/loading` | Pilha de bloqueios de tela com o disco girando: `Loading.while(promise)`, `Loading.show()` → `{ hide }` |
 | `shared/ui/dialogs` | `Dialogs.confirm(...)` e `Dialogs.open(Componente, payload)`, dentro ou fora do React |
 | `shared/ui/notify` | Toast (`sonner`): sucesso curto, erro com o texto do `normalize` |
-| `shared/ui/estados` | Vazio, sem conexão, erro, não encontrado, esqueletos |
+| `shared/ui/emptyState` | `EmptyState`: vazio, sem conexão, erro, não encontrado (ícone na bola, título, texto, ações) |
+| `shared/ui/avatar` | `AvatarInicial`: círculo com a inicial do nome (perfil e rodapé da barra lateral) |
 | `shared/errors` | `normalize(erro)` → `{ title, description, kind, recognized, statusCode, payload }` a partir do envelope `{ erro: { codigo, mensagem, tipo, campos } }` |
 | `shared/lib` | Cliente axios (interceptor: erro vira `Error` com `statusCode`, 401 chama o handler de sessão) e `queryClient` |
 | `shared/rules` | `createRule(nome, regra)` e `composeRules([...])` para as `rules` do React Hook Form |

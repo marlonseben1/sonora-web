@@ -1,33 +1,14 @@
-import { Box, Button, Stack, Typography } from '@mui/material';
-import { useSair } from 'modules/entidades/sessao';
 import { UsuarioQuery } from 'modules/entidades/usuario';
-import { PerfilTextos } from './perfil.static';
+import { ConteudoPerfil } from 'modules/fluxos/perfil';
 
-// Provisória: confirma que a sessão funciona até a tela Meu perfil existir.
+/**
+ * Meu perfil, na página inicial. A conta já está carregada e com nome de usuário: as guardas de
+ * rota esperam por ela e mandam para o onboarding quem ainda não escolheu o nome.
+ */
 export const Perfil = () => {
-  const { data } = UsuarioQuery.useMinhaConta();
-  const { sair, saindo } = useSair();
+  const { data: conta } = UsuarioQuery.useMinhaConta();
 
   return (
-    <Box
-      component="main"
-      sx={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', p: 6 }}
-    >
-      <Stack spacing={4} sx={{ maxWidth: 360, textAlign: 'center' }}>
-        <Typography variant="h1">
-          {PerfilTextos.ola(data?.nomeExibicao ?? '')}
-        </Typography>
-        <Typography sx={{ color: 'text.secondary' }}>
-          {PerfilTextos.provisorio}
-        </Typography>
-        <Button
-          variant="outlined"
-          disabled={saindo}
-          onClick={() => void sair()}
-        >
-          {saindo ? PerfilTextos.saindo : PerfilTextos.sair}
-        </Button>
-      </Stack>
-    </Box>
+    conta?.nomeUsuario && <ConteudoPerfil nomeUsuario={conta.nomeUsuario} />
   );
 };

@@ -38,7 +38,6 @@
 | `superficieElevada` | Se um dia houver modal sobre cartão (hoje não precisa) |
 | `textoDesabilitado` | Hoje é `opacity: .45` no botão |
 | `aviso` (+ fundos de sucesso, erro e aviso) | Quando houver faixa de aviso colorida |
-| `placeholderCapa[]` | Paleta para capas ausentes (cor derivada do MBID) |
 | `foco` | Anel de foco |
 
 ### 2.3 Regras de contraste (WCAG 2.2 AA)
@@ -78,7 +77,7 @@ Regras: corpo ≥ 16 px no celular (evita zoom do iOS em campos), altura de linh
 
 ## 4. Espaçamento, forma, elevação, movimento
 
-- **Espaçamento**: escala de 4 px (4, 8, 12, 16, 24, 32, 48). Margem lateral de 16 px no celular.
+- **Espaçamento**: escala de 4 px (4, 8, 12, 16, 24, 32, 48). Margem lateral de 20 px no celular.
 - **Raio**: base `--raio: 12px` (botões, campos, cartões); capa de álbum com metade (6 px); folha de modal 24 px no topo; avatar, chips e botões pequenos com raio cheio.
 - **Capa de álbum**: sempre quadrada, com raio pequeno e borda sutil para capas claras sobre fundo claro (ou escuras sobre escuro).
 - **Elevação**: no máximo 2 níveis (superfície e modal).
@@ -89,17 +88,18 @@ Regras: corpo ≥ 16 px no celular (evita zoom do iOS em campos), altura de linh
 
 | Componente | Onde mora | Observações |
 |---|---|---|
-| `CapaAlbum` | `modules/entidades/catalogo` | Tamanhos fixos (pequena 48, média 96, grande 240+). Capa guardada: baixa com o token quando entra na tela (`IntersectionObserver`), mostra como `blob` e libera ao sair; capa do Cover Art Archive: `<img loading="lazy">`. Placeholder também se o download falhar; placeholder sem capa (cor do MBID + inicial), `alt` = "Capa de {título}" |
+| `CapaAlbum` | `modules/entidades/catalogo` | Quadrada, ocupa a largura de quem a contém (quem usa define o tamanho: 48 na lista, 108 no cartão, a coluna no top 4, 240+ no Álbum). Capa guardada: baixa com o token quando entra na tela (`IntersectionObserver`), mostra como `blob` e libera ao sair; capa do Cover Art Archive: `<img loading="lazy">`. Placeholder também se o download falhar; placeholder sem capa (inicial sobre `hsl(tom 32% 34%)`, com o tom tirado do MBID, sem paleta no tema), `alt` = "Capa de {título}" |
 | `CartaoAlbum` | `modules/entidades/catalogo` | Capa + título + artista (top 4, resultados) |
 | `NotaEstrelas` | `modules/fluxos/escutas` | Modo leitura e modo edição; meia estrela; teclado (setas mudam 0,5); `role="slider"` com `aria-valuetext="3,5 de 5"` |
 | `LinhaEscuta` | `modules/fluxos/escutas` | Linha do diário e das escutas recentes |
 | `CabecalhoPerfil` | `modules/fluxos/perfil` | Avatar, nomes, bio, ações |
 | `DistribuicaoNotas` | `modules/fluxos/perfil` | 10 barras + resumo textual para leitor de tela |
-| `TituloSecao` | `shared/ui` | Título + ação opcional ("Ver diário") |
+| `TituloSecao` | `shared/ui` (por ora em `modules/fluxos/perfil`, o único que usa) | Título + ação opcional ("Ver diário") |
 | `CampoBusca` | `shared/ui` | Ícone, limpar, `type="search"`, `enterkeyhint="search"` |
-| `MensagemEstado` | `shared/ui` | Vazio, erro, sem conexão, não encontrado (ícone, título, texto, ação) |
+| `EmptyState` | `shared/ui` | Vazio, erro, sem conexão, não encontrado (ícone, título, texto, ação) |
 | `Loading` | `shared/ui` | Pilha de bloqueios de tela, com o **disco girando** |
-| `Esqueleto` | `shared/ui` | Esqueletos de listas, perfil e álbum |
+| `Esqueleto` | `shared/ui` (o do perfil mora em `modules/fluxos/perfil`) | Esqueletos de listas, perfil e álbum |
+| `AvatarInicial` | `shared/ui` | Círculo com a inicial (72 no perfil, 36 no rodapé da barra lateral) |
 | `Dialogs` | `shared/ui` | `Dialogs.confirm` / `Dialogs.open` |
 | `Notify` | `shared/ui` | Toasts via `sonner` |
 | `BarraNavegacao` | `app/layouts` | Barra inferior (celular) e barra lateral fixa de 248 px a partir de `md`: marca, botão primário "Registrar escuta", Perfil, Diário, usuário no rodapé |

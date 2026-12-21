@@ -18,11 +18,11 @@ Cada pacote entra **no commit que o usa pela primeira vez**, não num scaffold c
 | HTTP | axios (interceptor + `shared/errors/normalize`) + tipos gerados do OpenAPI da API (`openapi-typescript`, pelo `pnpm api:tipos`) | Primeira chamada à API |
 | Fontes | `@fontsource/space-grotesk` e `@fontsource-variable/inter` (servidas pelo site, sem Google Fonts) | Primeira tela |
 | Formulários | React Hook Form + `rules` (sem zod/yup), com `createRule`/`composeRules` de `shared/rules` no `<tela>.rules.ts` | Onboarding / Editar perfil |
-| Datas | dayjs (locale pt-br) | Diário e Registrar escuta |
+| Datas | dayjs (locale pt-br, ligado no `configurarDependencias`) | Perfis (escutas recentes); depois Diário e Registrar escuta |
 | Toasts | `sonner` (via `Notify` em `shared/ui`) | Primeiro feedback de ação |
 | PWA | `vite-plugin-pwa` (manifest + service worker) | Antes do primeiro teste no celular |
 | Testes | Vitest (+ Testing Library quando houver componente com regra) | Primeiro `utils/` com regra |
-| Ícones | `@mui/icons-material`, só os `*Rounded` | Primeira tela |
+| Ícones | `@mui/icons-material`, só os `*Rounded` | Moldura logada e perfis |
 | SVG como componente | `vite-plugin-svgr` | Logo (`docs/brand/simbolo.svg`) |
 
 Não entram: React Final Form, moment, Sentry e PostHog (por ora). `Loading`, `Dialogs`, `Notify` e os estados de tela são peças nossas em `shared/ui`.
@@ -34,7 +34,7 @@ sonora-web/
 ├── src/
 │   ├── app/                     # rotas, layouts, providers, configurarDependencias.ts,
 │   │                            #   carregamento após login, reset das stores
-│   ├── containers/              # telas: entrar, entrarConcluido, onboarding, perfil, perfilOutro,
+│   ├── containers/              # telas: entrar, entrarConcluido, onboarding, perfil, perfilPublico,
 │   │                            #   adicionar, album, diario, editarPerfil, conta
 │   ├── modules/
 │   │   ├── entidades/

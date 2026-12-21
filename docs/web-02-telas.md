@@ -38,6 +38,8 @@
 - Rotas do site: `/entrar`, `/entrar/concluido` (a API volta para ela depois do Google; leva ao `voltarPara` ou a `/`), `/primeiro-acesso`, `/` (meu perfil), `/adicionar`, `/album/:mbid`, `/diario`, `/perfil/editar`, `/conta`, `/@:nomeUsuario`. Rota que não existe leva a `/`.
 - As rotas só aparecem depois de o site tentar voltar à sessão pelo cookie (disco girando enquanto isso): sem sessão, as de logado levam a `/entrar` (com `voltarPara`, menos depois de Sair); logado, `/entrar` leva a `/`; com o onboarding pendente, só `/primeiro-acesso` (a rota do onboarding; o nome vem da API), guardando a página aberta no `voltarPara`; ao concluir, segue para ela (ou `/`).
 - Logado abrindo `/@seu-proprio-usuario` vê o próprio perfil com o botão Editar.
+- O roteador não casa `/@:nomeUsuario` (pedaço fixo dentro do segmento): a rota é `/:perfil` e a tela confere o `@`; sem ele, leva a `/`. As rotas fixas (`/adicionar`, `/diario`, `/conta`…) ganham da dinâmica.
+- **Provisório**: até cada tela existir, `/adicionar`, `/diario`, `/album/:mbid` e `/perfil/editar` mostram "Em breve" (com "Voltar ao início"), e a Conta tem só **Sair**. Álbum, Editar perfil e Conta já ficam sem a barra inferior no celular.
 
 ## 3. Telas
 
@@ -56,14 +58,15 @@
 - **Sair** discreto embaixo de Começar, para quem entrou com a conta Google errada (mesma regra do Sair da Conta).
 
 ### C. Meu perfil
-- Cabeçalho: avatar com a inicial, nome de exibição, `@usuario`, bio, botões **Editar perfil** e **Compartilhar**.
-- **Top 4**: 4 capas em ordem. Vazio: 4 espaços com "Escolher no Editar perfil".
+- Cabeçalho: avatar com a inicial, nome de exibição, `@usuario`, bio, botões **Editar perfil** e **Compartilhar** (no celular abre a folha de compartilhar do sistema; no computador copia o link `/@usuario` e avisa "Link do perfil copiado").
+- **Top 4**: 4 capas em ordem (tocar abre o Álbum). Cada espaço livre fica tracejado com um botão **+** que abre o Editar perfil.
 - **Estatísticas**: total de escutas, média, distribuição das notas em 10 barras.
 - **Escutas recentes**: últimas 6 no celular e 8 no desktop, com "Ver diário".
 - Vazio (perfil novo): mensagem com ação "Registrar minha primeira escuta" → Adicionar.
 
 ### D. Perfil de outra pessoa `/@usuario` (só logado)
-- Igual ao C, só leitura: sem Editar, com **Compartilhar**, com a barra de navegação normal.
+- Igual ao C, só leitura: sem Editar, com **Compartilhar**, com a barra de navegação normal (sem item marcado). Os espaços livres do top 4 ficam só tracejados, e as escutas recentes vêm sem "Ver diário" até o diário da pessoa existir.
+- Sem escutas: "Nenhuma escuta ainda" / "Quando {nome} registrar um álbum, as notas e as escutas aparecem aqui.", sem ação.
 - Diário da pessoa em `/@usuario/diario` (mesma lista do H, sem editar).
 - Não logado: vai para **Entrar** e, depois do login (e do onboarding, se for conta nova), volta para o perfil do link.
 - Não encontrado: estado "Perfil não encontrado".

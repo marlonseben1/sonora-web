@@ -11,8 +11,10 @@ repositório separado `sonora-api`; um app Flutter vem depois.
 
 Estado: scaffold, **Entrar + sessão** (login com Google, sessão restaurada pelo cookie, rotas de
 logado e deslogado, tema do MUI) e **Onboarding** (nome de usuário com checagem de
-disponibilidade, nome de exibição e aceite dos termos). Meu perfil ainda é uma tela provisória. Cada
-biblioteca entra só na issue que a usa.
+disponibilidade, nome de exibição e aceite dos termos), **moldura logada** (barra inferior no
+celular, barra lateral no desktop) e **perfis** (Meu perfil e `/@usuario`, com top 4, notas,
+escutas recentes, compartilhar e os estados). Adicionar, Álbum, Diário e Editar perfil mostram "Em
+breve"; a Conta só tem Sair. Cada biblioteca entra só na issue que a usa.
 
 ## Documentação
 
@@ -114,8 +116,11 @@ i18n por enquanto.
 ### Arquivos por sufixo
 
 Ao lado do dono, com o nome da pasta: `<nome>.static.ts` (textos e dados fixos de UI),
-`<nome>.constants.ts` (constantes e enums, valores em runtime), `<nome>.types.ts` (tipos) e
-`<nome>.rules.ts` (regras de formulário), mesmo com um consumidor só. Constante de um domínio, que
+`<nome>.constants.ts` (constantes e enums, valores em runtime), `<nome>.types.ts` (tipos),
+`<nome>.rules.ts` (regras de formulário), `<nome>.utils.ts` (funções auxiliares puras, como
+`getCorDoMbid` no `capaAlbum.utils.ts`) e `<nome>.styles.ts` (os `sx` do componente num objeto
+`<Nome>Styles`; o que depende de prop vira função, como `BarraNavegacaoStyles.barra(sub)`), mesmo
+com um consumidor só. O `.tsx` fica só com o componente pronto: sem estilo solto, sem lógica. Constante de um domínio, que
 outras telas do domínio vão usar, fica no `<dominio>.constants.ts` do módulo (`usuario.constants.ts`:
 formato do nome de usuário, para o onboarding e o editar perfil).
 
@@ -130,15 +135,25 @@ mensagens do `.static.ts`.
 
 Access token só em memória; erros sempre pelo `shared/errors/normalize` (detalhes no agente `frontend`).
 
+## Componente não tem lógica
+
+O componente só monta a tela. Estado, efeitos, refs, queries, chamadas e decisões ficam num hook
+próprio `use<Componente>.ts` ao lado dele, mesmo com um chamador só (`useOnboarding.ts` no
+container, `useCapaAlbum.ts` no componente do módulo). Cálculo puro (formatar, derivar valores) fica
+numa função do `<nome>.utils.ts` ao lado, chamada dentro do componente (`getCorDoMbid`). Isso vale
+para todo componente, de container ou de módulo.
+
 ## Sem abstração especulativa
 
-- Função, componente ou hook para **um chamador só** fica inline. Constantes e tipos de uma tela ou
+- Função ou componente para **um chamador só** fica inline (o hook `use<Componente>` e o
+  `.utils.ts` da regra acima são a exceção). Constantes e tipos de uma tela ou
   módulo não: vão no `.constants.ts` e no `.types.ts` mesmo com um consumidor (veja "Arquivos por
   sufixo"); só o apelido local de um tipo da API (`type Conta = components['schemas']['Conta']`)
   fica no arquivo que o usa.
-  Exceção: tela com lógica (estado, formulário, chamadas à API) tem o seu hook `use<Tela>` no
-  próprio container (`containers/onboarding/useOnboarding.ts`), e o componente só monta a tela.
-- Auxiliar usado em dois arquivos vira arquivo próprio; usado em um, fica local e não exportado.
+  Exceção: seção de tela com nome próprio (Top 4, Escutas recentes, o esqueleto da tela) pode ser
+  componente em `componentes/` mesmo com um chamador, para a tela não virar um arquivo enorme.
+- Função auxiliar pura de um componente ou tela vai no `<nome>.utils.ts` ao lado, mesmo com um
+  consumidor; usada por vários arquivos do módulo, vira arquivo próprio do módulo.
 - Prop opcional que nenhum chamador usa não entra.
 
 ## Git: issue, branch, commit e pull request
