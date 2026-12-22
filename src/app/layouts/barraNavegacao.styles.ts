@@ -11,7 +11,8 @@ import {
 const soCelular: SxProps<Theme> = { display: { md: 'none' } };
 const soDesktop: SxProps<Theme> = { display: { xs: 'none', md: 'flex' } };
 
-// O NavLink marca o item da página aberta com aria-current="page"; o estilo segue esse atributo.
+// O NavLink marca o item da página aberta com aria-current="page"; o estilo segue esse atributo e
+// o `data-origem` (no Álbum, o item de onde ele foi aberto).
 const item: SxProps<Theme> = {
   display: 'flex',
   alignItems: 'center',
@@ -31,12 +32,14 @@ const item: SxProps<Theme> = {
     bgcolor: { md: 'background.paper' },
     color: { md: 'text.primary' },
   },
-  '&[aria-current="page"]': {
+  '&[aria-current="page"], &[data-origem]': {
     color: { xs: 'primary.main', md: 'text.primary' },
     bgcolor: { md: 'background.paper' },
     fontWeight: { md: 600 },
   },
-  '&[aria-current="page"] svg': { color: { md: 'primary.main' } },
+  '&[aria-current="page"] svg, &[data-origem] svg': {
+    color: { md: 'primary.main' },
+  },
 };
 
 export const BarraNavegacaoStyles = {

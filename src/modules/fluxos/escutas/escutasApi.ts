@@ -1,0 +1,25 @@
+import { http } from 'shared/lib';
+import type {
+  AlteracaoEscuta,
+  Escuta,
+  EscutasDoAlbum,
+  NovaEscuta,
+} from './escutas.types';
+
+export const EscutasApi = {
+  doAlbum: (mbid: string) =>
+    http
+      .get<EscutasDoAlbum>(`/albuns/${encodeURIComponent(mbid)}/minhas-escutas`)
+      .then((resposta) => resposta.data),
+
+  registrar: (nova: NovaEscuta) =>
+    http.post<Escuta>('/escutas', nova).then((resposta) => resposta.data),
+
+  alterar: (id: string, alteracao: AlteracaoEscuta) =>
+    http
+      .patch<Escuta>(`/escutas/${encodeURIComponent(id)}`, alteracao)
+      .then((resposta) => resposta.data),
+
+  excluir: (id: string) =>
+    http.delete(`/escutas/${encodeURIComponent(id)}`).then(() => undefined),
+};

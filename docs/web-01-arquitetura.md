@@ -14,7 +14,7 @@ Cada pacote entra **no commit que o usa pela primeira vez**, não num scaffold c
 | Rotas | `react-router` | Primeira tela |
 | UI | `@mui/material` + `@emotion/react` + `@emotion/styled`, **tema próprio** | Primeira tela |
 | Estado de UI/domínio | Zustand | Primeira store (sessão) |
-| Estado do servidor | TanStack Query (`createQuery` em `shared/queries`, sem `useMutation`; com parâmetro, cada valor tem o seu cache, e `queryKey(params)` dá a chave para as escritas atualizarem o cache com o que a API devolveu). Padrões: repete só falha de rede ou 5xx (até 2 vezes), não recarrega ao voltar à aba e falha na hora quando está offline (`networkMode: 'always'`), para a tela mostrar "Sem conexão" | Primeira chamada à API |
+| Estado do servidor | TanStack Query (`createQuery` em `shared/queries`, sem `useMutation`; com parâmetro, cada valor tem o seu cache, e `queryKey(params)` dá a chave para as escritas atualizarem o cache com o que a API devolveu). Padrões: repete só falha de rede ou 5xx (até 2 vezes), não recarrega ao voltar à aba e falha na hora quando está offline (`networkMode: 'always'`), para a tela mostrar "Sem conexão". Exceção: o catálogo (busca e álbum) só repete falha de rede, porque a API já repete as chamadas ao MusicBrainz | Primeira chamada à API |
 | HTTP | axios (interceptor + `shared/errors/normalize`) + tipos gerados do OpenAPI da API (`openapi-typescript`, pelo `pnpm api:tipos`) | Primeira chamada à API |
 | Fontes | `@fontsource/space-grotesk` e `@fontsource-variable/inter` (servidas pelo site, sem Google Fonts) | Primeira tela |
 | Formulários | React Hook Form + `rules` (sem zod/yup), com `createRule`/`composeRules` de `shared/rules` no `<tela>.rules.ts` | Onboarding / Editar perfil |

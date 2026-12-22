@@ -13,8 +13,10 @@ Estado: scaffold, **Entrar + sessão** (login com Google, sessão restaurada pel
 logado e deslogado, tema do MUI) e **Onboarding** (nome de usuário com checagem de
 disponibilidade, nome de exibição e aceite dos termos), **moldura logada** (barra inferior no
 celular, barra lateral no desktop) e **perfis** (Meu perfil e `/@usuario`, com top 4, notas,
-escutas recentes, compartilhar e os estados). Adicionar, Álbum, Diário e Editar perfil mostram "Em
-breve"; a Conta só tem Sair. Cada biblioteca entra só na issue que a usa.
+escutas recentes, compartilhar e os estados), **Adicionar** (busca no catálogo com "Mais
+resultados"), **Álbum** (capa, suas escutas e faixas) e o **modal da escuta** (registrar, editar e
+excluir, com o `Dialogs` do `shared/ui`). Diário e Editar perfil mostram "Em breve"; a Conta só tem
+Sair. Cada biblioteca entra só na issue que a usa.
 
 ## Documentação
 

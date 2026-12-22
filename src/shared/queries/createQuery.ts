@@ -1,6 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 
-type Opcoes = { staleTime?: number };
+type Opcoes = {
+  staleTime?: number;
+  retry?: (falhas: number, erro: Error) => boolean;
+};
 type Uso = { enabled?: boolean };
 
 /**

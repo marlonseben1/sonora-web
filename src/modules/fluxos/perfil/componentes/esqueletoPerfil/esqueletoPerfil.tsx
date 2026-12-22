@@ -1,4 +1,5 @@
 import { Box, Skeleton, Stack } from '@mui/material';
+import { TextoOculto } from 'shared/ui/textoOculto';
 import { ColunasPerfil } from '../colunasPerfil/colunasPerfil';
 import { EsqueletoPerfilTextos } from './esqueletoPerfil.static';
 import { EsqueletoPerfilStyles } from './esqueletoPerfil.styles';
@@ -6,9 +7,7 @@ import { EsqueletoPerfilStyles } from './esqueletoPerfil.styles';
 /** Formato do perfil enquanto ele chega na primeira vez, nas mesmas colunas da tela pronta. */
 export const EsqueletoPerfil = () => (
   <Box role="status">
-    <Box component="span" sx={EsqueletoPerfilStyles.carregando}>
-      {EsqueletoPerfilTextos.carregando}
-    </Box>
+    <TextoOculto>{EsqueletoPerfilTextos.carregando}</TextoOculto>
     <ColunasPerfil
       esquerda={
         <>

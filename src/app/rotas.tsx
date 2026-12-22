@@ -1,3 +1,5 @@
+import { Adicionar } from 'containers/adicionar';
+import { Album } from 'containers/album';
 import { Conta } from 'containers/conta';
 import { EmBreve } from 'containers/emBreve';
 import { Entrar } from 'containers/entrar';
@@ -29,14 +31,14 @@ export const rotas = createBrowserRouter([
               { path: '/', element: <Perfil /> },
               // As rotas fixas ganham da dinâmica: só o que sobrar cai aqui (`/@usuario`).
               { path: '/:perfil', element: <PerfilPublico /> },
-              { path: '/adicionar', element: <EmBreve /> },
+              { path: '/adicionar', element: <Adicionar /> },
               { path: '/diario', element: <EmBreve /> },
             ],
           },
           {
             element: <LayoutLogado sub />,
             children: [
-              { path: '/album/:mbid', element: <EmBreve /> },
+              { path: '/album/:mbid', element: <Album /> },
               { path: '/perfil/editar', element: <EmBreve /> },
               { path: '/conta', element: <Conta /> },
             ],

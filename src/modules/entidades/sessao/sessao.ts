@@ -1,4 +1,5 @@
 import { ErroHttp, queryClient } from 'shared/lib';
+import { Dialogs } from 'shared/ui/dialogs';
 import { SessaoApi } from './sessaoApi';
 import { SessaoStore } from './sessaoStore';
 
@@ -44,6 +45,7 @@ const renovar = (): Promise<string | null> => {
 const encerrar = (saiu: boolean) => {
   SessaoStore.setState({ status: 'deslogado', accessToken: null, saiu });
   queryClient.clear();
+  Dialogs.fecharTodos();
 };
 
 /**

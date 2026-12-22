@@ -2,7 +2,8 @@ import AddRounded from '@mui/icons-material/AddRounded';
 import { Box, Typography } from '@mui/material';
 import { CapaAlbum } from 'modules/entidades/catalogo';
 import { Link } from 'react-router';
-import { TituloSecao } from '../tituloSecao/tituloSecao';
+import { TituloSecao } from 'shared/ui/tituloSecao';
+import { ORIGEM_PERFIL } from '../../perfil.constants';
 import { TAMANHO_TOP4 } from './top4.constants';
 import { Top4Textos } from './top4.static';
 import { Top4Styles } from './top4.styles';
@@ -28,6 +29,7 @@ export const Top4 = ({ favoritos, ehVoce }: Top4Props) => {
             <Box
               component={Link}
               to={`/album/${album.mbid}`}
+              state={ORIGEM_PERFIL}
               sx={Top4Styles.album}
             >
               <CapaAlbum album={album} />

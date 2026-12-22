@@ -5,7 +5,7 @@
 | Estado | Quando | Como aparece |
 |---|---|---|
 | **Carregando (primeira carga)** | Abrir uma tela pela primeira vez | Esqueleto com o formato da tela (como o "10 · Feed carregando" do protótipo) |
-| **Carregando (ação)** | Salvar escuta, salvar perfil | Botão em estado "Salvando…" com indicador, desabilitado, com o disco girando |
+| **Carregando (ação)** | Salvar escuta, salvar perfil | Botão em estado "Salvando…", desabilitado, com o indicador de carregamento do botão |
 | **Bloqueio de tela** | Abrir o site (sessão), entrar, concluir o onboarding | Disco girando no centro, **por cima da tela atual** com o fundo escurecido (`Loading` de `shared/ui`); nunca uma tela separada |
 | **Vazio** | Diário sem escutas, perfil novo, busca sem resultado, top 4 vazio | Mensagem de estado: ilustração/ícone, título, uma frase e **uma ação** |
 | **Sem conexão** | Requisição falhou por rede | **Tela inteira** com "Tentar de novo" (como o "15 · Sem conexão"). Se já havia dado na tela, mantém o dado e mostra um aviso no topo |
@@ -39,7 +39,7 @@
 - As rotas só aparecem depois de o site tentar voltar à sessão pelo cookie (disco girando enquanto isso): sem sessão, as de logado levam a `/entrar` (com `voltarPara`, menos depois de Sair); logado, `/entrar` leva a `/`; com o onboarding pendente, só `/primeiro-acesso` (a rota do onboarding; o nome vem da API), guardando a página aberta no `voltarPara`; ao concluir, segue para ela (ou `/`).
 - Logado abrindo `/@seu-proprio-usuario` vê o próprio perfil com o botão Editar.
 - O roteador não casa `/@:nomeUsuario` (pedaço fixo dentro do segmento): a rota é `/:perfil` e a tela confere o `@`; sem ele, leva a `/`. As rotas fixas (`/adicionar`, `/diario`, `/conta`…) ganham da dinâmica.
-- **Provisório**: até cada tela existir, `/adicionar`, `/diario`, `/album/:mbid` e `/perfil/editar` mostram "Em breve" (com "Voltar ao início"), e a Conta tem só **Sair**. Álbum, Editar perfil e Conta já ficam sem a barra inferior no celular.
+- **Provisório**: até cada tela existir, `/diario` e `/perfil/editar` mostram "Em breve" (com "Voltar ao início"), e a Conta tem só **Sair**. Álbum, Editar perfil e Conta ficam sem a barra inferior no celular.
 
 ## 3. Telas
 
@@ -72,26 +72,33 @@
 - Não encontrado: estado "Perfil não encontrado".
 
 ### E. Adicionar / busca
-- Campo de busca com foco ao abrir, debounce, mínimo 2 caracteres.
-- Resultados: capa, título, artista, ano, tipo. **Só álbuns**. **Sem estrela de favoritar**.
+- Campo de busca com foco ao abrir sem busca (voltando do Álbum com a busca na tela, sem foco, para o teclado não cobrir os resultados; tocar em Adicionar de novo limpa o campo e o foca), espera de 400 ms depois da última tecla, mínimo 2 caracteres ("Digite pelo menos 2 letras."). Enter busca na hora e fecha o teclado.
+- O texto buscado fica na URL (`/adicionar?q=…`), trocando a entrada do histórico: voltar do Álbum reabre a mesma busca.
+- 20 resultados por vez; **"Mais resultados"** traz a página seguinte enquanto houver. Falha ao trazer mais vira toast e mantém o que já veio.
+- Resultados: capa, título e "tipo · artista · ano", com uma seta. **Só álbuns e EPs**. **Sem estrela de favoritar**.
 - Rodapé: "Resultados do catálogo MusicBrainz. Capas via Cover Art Archive." (atribuição).
 - Tocar num resultado → Álbum.
 - Sem resultado: "Nada encontrado para “…”. Confira a grafia ou busque pelo artista."
-- Catálogo fora do ar: mensagem da seção 1.
+- Catálogo fora do ar: mensagem da seção 1, num aviso dentro da busca. Sem conexão e erro: mensagem de estado com "Tentar de novo".
 
 ### F. Álbum
-- Capa grande, título, artistas, tipo e ano.
+- Capa grande (a de 500 px), título, artistas e "tipo · ano". Topo com o botão de voltar (volta à página anterior; aberto por link direto, vai ao início).
 - **Registrar escuta** (botão principal). **Sem "Favoritar"**.
 - **Minhas escutas** deste álbum: data, nota, comentário; nota atual em destaque. Tocar numa escuta → editar.
-- **Faixas**: número, título, duração.
+- **Faixas**: número, título, duração (m:ss; "–" quando o catálogo não sabe). Com mais de um disco, separadas por "Disco 1", "Disco 2", cada um numerado a partir de 1.
+- Estados: esqueleto, sem conexão, erro, **"Álbum não encontrado"** ("Esse link não leva a nenhum álbum. Pode ter um erro de digitação ou ele saiu do catálogo." + "Voltar ao início") e **"Catálogo fora do ar"** ("O MusicBrainz não respondeu agora. Tente em alguns minutos." + "Tentar de novo") quando não há cópia do álbum.
+- Álbum mesclado no MusicBrainz: a URL passa a usar o MBID que a API devolveu, sem criar entrada no histórico.
 
 ### G. Registrar / editar escuta (modal)
 - Título do álbum e artista no topo.
-- **Ouvido em**: hoje por padrão, "Alterar" abre o seletor de data (nunca no futuro, sem limite no passado).
-- **Nota obrigatória**: 5 estrelas com meia estrela (toque na metade esquerda = meia). **Salvar escuta** fica desabilitado até escolher a nota. Leitor de tela: "Nota, 3,5 de 5".
+- **Ouvido em**: hoje por padrão; o seletor de data nativo do aparelho, nunca no futuro (a partir de 1900, o limite da API).
+- **Nota obrigatória**: 5 estrelas com meia estrela (toque na metade esquerda = meia). **Salvar escuta** fica desabilitado até escolher a nota. Leitor de tela: "Sua nota, 3,5 de 5".
 - **Comentário** opcional, até 500 caracteres, com contador.
 - **Cancelar** e **Salvar escuta** (travado enquanto envia, para não duplicar). Na edição: **Excluir escuta** (só confirmação).
-- Fechar com alteração pendente pergunta se quer descartar.
+- Fechar com alteração pendente (Cancelar, Esc, fundo ou Voltar) pergunta: "Descartar as mudanças?" / "O que você preencheu nesta escuta vai se perder." / **Continuar editando** e **Descartar**.
+- Abrir o modal empurra uma entrada no histórico: o **Voltar do celular fecha o modal** em vez de sair da página.
+- Excluir pergunta: "Excluir esta escuta?" / "A nota e o comentário somem do seu diário. Não dá para desfazer." / **Excluir**.
+- Toasts: "Escuta salva", "Escuta atualizada", "Escuta excluída". Erro de campo da API vai para o campo; escuta que sumiu, álbum não encontrado, catálogo fora do ar e sem conexão viram toast.
 
 ### H. Diário
 - Agrupado por mês ("Dezembro de 2026") e dia ("Hoje · 15 dez", "12 dez").
@@ -135,7 +142,7 @@ Vale a partir de **900 px** de largura (o `md` do MUI). Abaixo disso é a versã
 | B. Onboarding | Coluna estreita, centralizada na altura, sem barra lateral |
 | C. Meu perfil / D. Perfil de outra pessoa | Coluna esquerda (até 360 px): cabeçalho, ações, top 4, notas. Coluna direita: escutas recentes em grade (8 no desktop, 6 no celular). Os dois com a barra lateral |
 | E. Adicionar | Coluna estreita. No modo "Escolher álbum" do top 4 a barra lateral aparece com Perfil marcado |
-| F. Álbum | Esquerda: capa grande, título, artista, "Registrar escuta". Direita: suas escutas e faixas. Barra lateral marca a origem (Perfil, Diário ou Registrar escuta) |
+| F. Álbum | Esquerda: capa grande, título, artista, "Registrar escuta". Direita: suas escutas e faixas. Barra lateral marca a origem, que o link guarda no `state` da rota: aberto de um perfil (o seu ou o de outra pessoa), marca Perfil. Da busca, nada fica marcado ("Registrar escuta" já é o destaque); o Diário ainda não leva ao Álbum. Aberto por link direto, nada fica marcado |
 | G. Registrar / editar escuta | **Dialog centralizado** de até 480 px, sem a alça da folha. Mesmo conteúdo e mesmas regras |
 | H. Diário | Coluna estreita (até 680 px), mesma lista do celular, com destaque ao passar o mouse |
 | I. Editar perfil | Título à esquerda; Cancelar e Salvar (botão primário) à direita. Esquerda: nome, usuário, bio, link para Conta. Direita: top 4 |

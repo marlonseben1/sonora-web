@@ -2,7 +2,8 @@ import { Box, Link, Typography } from '@mui/material';
 import { CapaAlbum } from 'modules/entidades/catalogo';
 import { NotaEstrelas } from 'modules/fluxos/escutas';
 import { Link as RouterLink } from 'react-router';
-import { TituloSecao } from '../tituloSecao/tituloSecao';
+import { TituloSecao } from 'shared/ui/tituloSecao';
+import { ORIGEM_PERFIL } from '../../perfil.constants';
 import { EscutasRecentesTextos } from './escutasRecentes.static';
 import { EscutasRecentesStyles } from './escutasRecentes.styles';
 import type { EscutasRecentesProps } from './escutasRecentes.types';
@@ -39,6 +40,7 @@ export const EscutasRecentes = ({
           <Box
             component={RouterLink}
             to={`/album/${escuta.album.mbid}`}
+            state={ORIGEM_PERFIL}
             sx={EscutasRecentesStyles.cartao}
           >
             <CapaAlbum album={escuta.album} />

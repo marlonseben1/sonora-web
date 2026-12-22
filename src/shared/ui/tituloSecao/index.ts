@@ -1,0 +1,1 @@
+export { TituloSecao } from './tituloSecao';

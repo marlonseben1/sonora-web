@@ -88,19 +88,21 @@ Regras: corpo ≥ 16 px no celular (evita zoom do iOS em campos), altura de linh
 
 | Componente | Onde mora | Observações |
 |---|---|---|
-| `CapaAlbum` | `modules/entidades/catalogo` | Quadrada, ocupa a largura de quem a contém (quem usa define o tamanho: 48 na lista, 108 no cartão, a coluna no top 4, 240+ no Álbum). Capa guardada: baixa com o token quando entra na tela (`IntersectionObserver`), mostra como `blob` e libera ao sair; capa do Cover Art Archive: `<img loading="lazy">`. Placeholder também se o download falhar; placeholder sem capa (inicial sobre `hsl(tom 32% 34%)`, com o tom tirado do MBID, sem paleta no tema), `alt` = "Capa de {título}" |
+| `CapaAlbum` | `modules/entidades/catalogo` | Quadrada, ocupa a largura de quem a contém (quem usa define o tamanho: 48 na lista, 108 no cartão, a coluna no top 4, 240+ no Álbum). Capa guardada: baixa com o token quando entra na tela (`IntersectionObserver`), mostra como `blob` e libera ao sair; capa do Cover Art Archive: `<img loading="lazy">`. Se a de 500 falhar, tenta a de 250; placeholder também se o download falhar; placeholder sem capa (inicial sobre `hsl(tom 32% 34%)`, com o tom tirado do MBID, sem paleta no tema), `alt` = "Capa de {título}" |
 | `CartaoAlbum` | `modules/entidades/catalogo` | Capa + título + artista (top 4, resultados) |
-| `NotaEstrelas` | `modules/fluxos/escutas` | Modo leitura e modo edição; meia estrela; teclado (setas mudam 0,5); `role="slider"` com `aria-valuetext="3,5 de 5"` |
+| `NotaEstrelas` | `modules/fluxos/escutas` | Só leitura (`role="img"`, "3,5 de 5"). A edição é o `SeletorNota`: estrelas de 50 px, toque na metade esquerda dá meia. Por trás, um `<input type="range">` nativo fora da vista ("Sua nota", `aria-valuetext="3,5 de 5"`), que o teclado e os leitores de tela do celular mudam meia estrela por vez; o anel de foco aparece em volta das estrelas |
+| `DialogEscuta` | `modules/fluxos/escutas` | Registrar e editar escuta; aberto pelo `EscutasDialogs` (`registrar(album)`, `editar(escuta)`). Folha de baixo no celular, dialog de 480 px no desktop |
 | `LinhaEscuta` | `modules/fluxos/escutas` | Linha do diário e das escutas recentes |
 | `CabecalhoPerfil` | `modules/fluxos/perfil` | Avatar, nomes, bio, ações |
 | `DistribuicaoNotas` | `modules/fluxos/perfil` | 10 barras + resumo textual para leitor de tela |
-| `TituloSecao` | `shared/ui` (por ora em `modules/fluxos/perfil`, o único que usa) | Título + ação opcional ("Ver diário") |
-| `CampoBusca` | `shared/ui` | Ícone, limpar, `type="search"`, `enterkeyhint="search"` |
+| `TituloSecao` | `shared/ui` | Título + contagem ou ação opcional ("Ver diário") |
+| Campo de busca | `TextField` direto no `containers/adicionar` (por ora a única busca) | Ícone, `type="search"`, `enterkeyhint="search"`; sem o "x" nativo |
 | `EmptyState` | `shared/ui` | Vazio, erro, sem conexão, não encontrado (ícone, título, texto, ação) |
 | `Loading` | `shared/ui` | Pilha de bloqueios de tela, com o **disco girando** |
-| `Esqueleto` | `shared/ui` (o do perfil mora em `modules/fluxos/perfil`) | Esqueletos de listas, perfil e álbum |
+| `Esqueleto` | Com cada tela (perfil em `modules/fluxos/perfil`; busca e álbum nos containers) | Esqueletos de listas, perfil e álbum |
+| `TextoOculto` | `shared/ui` | Texto só para o leitor de tela (o "Carregando" dos esqueletos e do `Loading`) |
 | `AvatarInicial` | `shared/ui` | Círculo com a inicial (72 no perfil, 36 no rodapé da barra lateral) |
-| `Dialogs` | `shared/ui` | `Dialogs.confirm` / `Dialogs.open` |
+| `Dialogs` | `shared/ui` | `Dialogs.open(Componente, props)` devolve uma promessa com o resultado; `Dialogs.confirm({ titulo, texto, confirmar, cancelar?, perigo? })` devolve `true` só se confirmar. O `DialogsHost` fica na raiz do app |
 | `Notify` | `shared/ui` | Toasts via `sonner` |
 | `BarraNavegacao` | `app/layouts` | Barra inferior (celular) e barra lateral fixa de 248 px a partir de `md`: marca, botão primário "Registrar escuta", Perfil, Diário, usuário no rodapé |
 | `LayoutLogado` | `app/layouts` | Barra + área de conteúdo (máx. 1080 px; variante estreita de 680 px). Duas colunas via `Grid` a partir de `md` |

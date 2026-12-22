@@ -2,20 +2,21 @@ import AddRounded from '@mui/icons-material/AddRounded';
 import MenuBookRounded from '@mui/icons-material/MenuBookRounded';
 import PersonRounded from '@mui/icons-material/PersonRounded';
 import { Box, Typography } from '@mui/material';
-import { UsuarioQuery } from 'modules/entidades/usuario';
 import { NavLink } from 'react-router';
 import { AvatarInicial } from 'shared/ui/avatar';
 import { BarraNavegacaoStyles } from './barraNavegacao.styles';
 import { LayoutsTextos } from './layouts.static';
 import type { BarraNavegacaoProps } from './layouts.types';
+import { useBarraNavegacao } from './useBarraNavegacao';
 
 /**
  * Barra inferior no celular (Perfil, Adicionar, Diário) e barra lateral fixa no desktop (marca,
  * Registrar escuta, Perfil, Diário e a pessoa no rodapé, que abre a Conta). A ordem no HTML é a
- * mesma que se vê: o que é só de um tamanho fica escondido no outro.
+ * mesma que se vê: o que é só de um tamanho fica escondido no outro. No Álbum, fica marcado o item
+ * de onde ele foi aberto.
  */
 export const BarraNavegacao = ({ sub }: BarraNavegacaoProps) => {
-  const { data: conta } = UsuarioQuery.useMinhaConta();
+  const { conta, doPerfil } = useBarraNavegacao();
 
   return (
     <Box
@@ -35,7 +36,13 @@ export const BarraNavegacao = ({ sub }: BarraNavegacaoProps) => {
         <AddRounded />
         {LayoutsTextos.registrarEscuta}
       </Box>
-      <Box component={NavLink} to="/" end sx={BarraNavegacaoStyles.item}>
+      <Box
+        component={NavLink}
+        to="/"
+        end
+        data-origem={doPerfil}
+        sx={BarraNavegacaoStyles.item}
+      >
         <PersonRounded />
         {LayoutsTextos.perfil}
       </Box>
