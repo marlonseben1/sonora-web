@@ -36,6 +36,7 @@ export const DialogEscuta = (props: DialogEscutaProps) => {
     editando,
     salvando,
     subtitulo,
+    idErroData,
     transicao,
     excluindo,
     pedirFechar,
@@ -87,13 +88,23 @@ export const DialogEscuta = (props: DialogEscutaProps) => {
                     onChange={field.onChange}
                     disabled={ocupado}
                     error={Boolean(fieldState.error)}
-                    inputProps={{ min: DATA_MINIMA, max: hoje }}
+                    inputProps={{
+                      min: DATA_MINIMA,
+                      max: hoje,
+                      'aria-describedby': fieldState.error
+                        ? idErroData
+                        : undefined,
+                    }}
                     sx={DialogEscutaStyles.dataCampo}
                   />
                 </Box>
               </Box>
               {fieldState.error && (
-                <FormHelperText error sx={DialogEscutaStyles.erroCampo}>
+                <FormHelperText
+                  error
+                  id={idErroData}
+                  sx={DialogEscutaStyles.erroCampo}
+                >
                   {fieldState.error.message}
                 </FormHelperText>
               )}
@@ -106,7 +117,9 @@ export const DialogEscuta = (props: DialogEscutaProps) => {
           render={({ field, fieldState }) => (
             <SeletorNota
               nota={field.value}
+              campoRef={field.ref}
               aoMudar={field.onChange}
+              desabilitado={ocupado}
               erro={fieldState.error?.message}
             />
           )}
@@ -126,7 +139,7 @@ export const DialogEscuta = (props: DialogEscutaProps) => {
               disabled={ocupado}
               placeholder={DialogEscutaTextos.comentario}
               error={Boolean(fieldState.error)}
-              helperText={fieldState.error?.message}
+              helperText={fieldState.error?.message ?? contador}
               slotProps={{
                 htmlInput: {
                   maxLength: TAMANHO_MAX_COMENTARIO,
@@ -137,7 +150,6 @@ export const DialogEscuta = (props: DialogEscutaProps) => {
             />
           )}
         />
-        <Typography sx={DialogEscutaStyles.contador}>{contador}</Typography>
         <Box sx={DialogEscutaStyles.botoes}>
           <Button
             variant="outlined"

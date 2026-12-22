@@ -9,5 +9,4 @@ export type ResultadoCapa = {
   de: string | null;
   /** Object URL da capa guardada já baixada. */
   blob: string | null;
-  falhou: boolean;
 };

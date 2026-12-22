@@ -7,31 +7,50 @@ import type { SeletorNotaProps } from './seletorNota.types';
 import { useSeletorNota } from './useSeletorNota';
 
 /**
- * As cinco estrelas para escolher a nota: tocar na metade esquerda de uma estrela dá meia. Para o
- * teclado e o leitor de tela é um slider ("Sua nota, 3,5 de 5"), que anda meia estrela por seta.
+ * As cinco estrelas para escolher a nota: tocar na metade esquerda de uma estrela dá meia. Por trás
+ * há um controle deslizante nativo ("Sua nota, 3,5 de 5"), que o teclado e os leitores de tela do
+ * celular sabem mudar meia estrela por vez; as estrelas são só o desenho dele.
  */
 export const SeletorNota = (props: SeletorNotaProps) => {
-  const { dica, cheias, aoTocar, temErro, aoTeclar, valorAgora, valorTexto } =
-    useSeletorNota(props);
+  const {
+    dica,
+    idDica,
+    cheias,
+    aoTocar,
+    temErro,
+    descricao,
+    aoDeslizar,
+    valorTexto,
+  } = useSeletorNota(props);
 
   return (
     <Box sx={SeletorNotaStyles.caixa}>
       <Box
-        role="slider"
-        tabIndex={0}
+        component="input"
+        type="range"
+        min={0}
+        max={NOTA_MAX}
+        step={1}
+        value={cheias}
+        ref={props.campoRef}
+        disabled={props.desabilitado}
+        onChange={aoDeslizar}
         aria-label={SeletorNotaTextos.rotulo}
-        aria-valuemin={0}
-        aria-valuemax={NOTA_MAX / 2}
-        aria-valuenow={valorAgora}
         aria-valuetext={valorTexto}
         aria-invalid={temErro}
+        aria-describedby={descricao}
+        sx={SeletorNotaStyles.controle}
+      />
+      <Box
+        aria-hidden="true"
         onClick={aoTocar}
-        onKeyDown={aoTeclar}
-        sx={SeletorNotaStyles.estrelas}
+        sx={SeletorNotaStyles.estrelas(props.desabilitado)}
       >
         <NotaEstrelas nota={cheias} tamanho={TAMANHO_ESTRELA} />
       </Box>
-      <Typography sx={SeletorNotaStyles.dica(temErro)}>{dica}</Typography>
+      <Typography id={idDica} sx={SeletorNotaStyles.dica(temErro)}>
+        {dica}
+      </Typography>
     </Box>
   );
 };

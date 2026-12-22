@@ -16,7 +16,7 @@ import { useBarraNavegacao } from './useBarraNavegacao';
  * de onde ele foi aberto.
  */
 export const BarraNavegacao = ({ sub }: BarraNavegacaoProps) => {
-  const { conta, doPerfil, doDiario } = useBarraNavegacao();
+  const { conta, doPerfil } = useBarraNavegacao();
 
   return (
     <Box
@@ -54,12 +54,7 @@ export const BarraNavegacao = ({ sub }: BarraNavegacaoProps) => {
         <AddRounded />
         {LayoutsTextos.adicionar}
       </Box>
-      <Box
-        component={NavLink}
-        to="/diario"
-        data-origem={doDiario}
-        sx={BarraNavegacaoStyles.item}
-      >
+      <Box component={NavLink} to="/diario" sx={BarraNavegacaoStyles.item}>
         <MenuBookRounded />
         {LayoutsTextos.diario}
       </Box>

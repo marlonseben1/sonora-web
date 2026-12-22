@@ -1,5 +1,5 @@
 import { Fade, Slide, useMediaQuery, useTheme } from '@mui/material';
-import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { normalize } from 'shared/errors';
 import { Dialogs } from 'shared/ui/dialogs';
@@ -45,19 +45,24 @@ export const useDialogEscuta = ({
 }: DialogEscutaProps) => {
   const tema = useTheme();
   const desktop = useMediaQuery(tema.breakpoints.up('md'));
-  const { control, setError, formState, handleSubmit } = useForm<CamposEscuta>({
-    defaultValues: {
-      ouvidaEm: escuta?.ouvidaEm ?? getHoje(),
-      nota: escuta?.nota ?? null,
-      comentario: escuta?.comentario ?? '',
-    },
-  });
+  const { control, setError, setFocus, formState, handleSubmit } =
+    useForm<CamposEscuta>({
+      defaultValues: {
+        ouvidaEm: escuta?.ouvidaEm ?? getHoje(),
+        nota: escuta?.nota ?? null,
+        comentario: escuta?.comentario ?? '',
+      },
+    });
   const nota = useWatch({ control, name: 'nota' });
   const comentario = useWatch({ control, name: 'comentario' });
   const [excluindo, setExcluindo] = useState(false);
+  const idErroData = useId();
   // Já fechando: o Voltar que a saída provoca não pode ser tratado como um pedido de fechar.
   const saindo = useRef(false);
   const perguntando = useRef(false);
+  // O campo que a API recusou: o foco só vai para ele quando o envio acaba, porque até lá os campos
+  // estão desabilitados e o navegador não foca um campo desabilitado.
+  const campoComErro = useRef<keyof CamposEscuta | null>(null);
   const alterado = formState.isDirty;
   const salvando = formState.isSubmitting;
   const ocupado = salvando || excluindo;
@@ -133,13 +138,10 @@ export const useDialogEscuta = ({
     );
 
     if (campos.length > 0) {
-      campos.forEach(([campo, codigo], indice) => {
-        setError(
-          campo,
-          { message: getMensagemDoCampo(campo, codigo) },
-          { shouldFocus: indice === 0 },
-        );
-      });
+      for (const [campo, codigo] of campos) {
+        setError(campo, { message: getMensagemDoCampo(campo, codigo) });
+      }
+      campoComErro.current = campos[0][0];
       return;
     }
     const { titulo: tituloErro, texto } = getTextoDoErro(erro);
@@ -175,6 +177,13 @@ export const useDialogEscuta = ({
       tratarErro(erro);
     }
   });
+
+  useEffect(() => {
+    if (!ocupado && campoComErro.current) {
+      setFocus(campoComErro.current);
+      campoComErro.current = null;
+    }
+  }, [ocupado, setFocus]);
 
   const excluir = async () => {
     if (
@@ -214,6 +223,7 @@ export const useDialogEscuta = ({
     editando,
     salvando,
     subtitulo,
+    idErroData,
     transicao,
     excluindo,
     pedirFechar,

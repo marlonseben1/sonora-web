@@ -3,6 +3,7 @@ import {
   type ChangeEvent,
   type FormEvent,
   useEffect,
+  useEffectEvent,
   useRef,
   useState,
 } from 'react';
@@ -22,7 +23,12 @@ export const useAdicionar = () => {
   const q = parametros.get('q') ?? '';
   const [texto, setTexto] = useState(q);
   const campo = useRef<HTMLInputElement>(null);
+  // O último texto que esta tela pôs na URL: um `q` diferente veio de fora (tocar em Adicionar de
+  // novo, por exemplo), e o campo passa a mostrá-lo. Vazio, o campo ganha o foco, como ao abrir.
+  const escrito = useRef(q);
   const busca = q.trim();
+  // Voltando do Álbum com a busca na tela, o foco abriria o teclado por cima dos resultados.
+  const focar = !q;
   const curto = texto.trim().length < MIN_LETRAS;
   const pronta = busca.length >= MIN_LETRAS;
   const {
@@ -37,17 +43,31 @@ export const useAdicionar = () => {
   const resultados = getResultados(data?.pages);
   const falha = error ? normalize(error) : undefined;
 
+  const escrever = (valor: string) => {
+    escrito.current = valor;
+    setParametros(valor ? { q: valor } : {}, { replace: true });
+  };
+
+  useEffect(() => {
+    if (q !== escrito.current) {
+      escrito.current = q;
+      setTexto(q);
+      if (!q) {
+        campo.current?.focus();
+      }
+    }
+  }, [q]);
+
+  const escreverDepois = useEffectEvent(escrever);
+
   useEffect(() => {
     if (texto === q) {
       return;
     }
-    const espera = setTimeout(
-      () => setParametros(texto ? { q: texto } : {}, { replace: true }),
-      ESPERA_BUSCA_MS,
-    );
+    const espera = setTimeout(() => escreverDepois(texto), ESPERA_BUSCA_MS);
 
     return () => clearTimeout(espera);
-  }, [texto, q, setParametros]);
+  }, [texto, q]);
 
   // Uma falha ao pedir mais resultados não tira da tela os que já vieram.
   let situacao: SituacaoBusca = 'resultados';
@@ -71,7 +91,7 @@ export const useAdicionar = () => {
   // Enter busca na hora e fecha o teclado do celular, para ver os resultados.
   const enviar = (evento: FormEvent) => {
     evento.preventDefault();
-    setParametros(texto ? { q: texto } : {}, { replace: true });
+    escrever(texto);
     campo.current?.blur();
   };
 
@@ -91,6 +111,7 @@ export const useAdicionar = () => {
     busca,
     campo,
     falha,
+    focar,
     texto,
     enviar,
     digitar,

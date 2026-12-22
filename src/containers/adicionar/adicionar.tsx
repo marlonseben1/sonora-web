@@ -15,11 +15,7 @@ import { CapaAlbum } from 'modules/entidades/catalogo';
 import { Link } from 'react-router';
 import { EmptyState } from 'shared/ui/emptyState';
 import { TextoOculto } from 'shared/ui/textoOculto';
-import {
-  LINHAS_ESQUELETO,
-  ORIGEM,
-  TAMANHO_MAX_BUSCA,
-} from './adicionar.constants';
+import { LINHAS_ESQUELETO, TAMANHO_MAX_BUSCA } from './adicionar.constants';
 import { AdicionarTextos } from './adicionar.static';
 import { AdicionarStyles } from './adicionar.styles';
 import { getLinhaDoResultado } from './adicionar.utils';
@@ -31,6 +27,7 @@ export const Adicionar = () => {
     busca,
     campo,
     falha,
+    focar,
     texto,
     enviar,
     digitar,
@@ -57,7 +54,7 @@ export const Adicionar = () => {
       <Box component="form" role="search" onSubmit={enviar}>
         <TextField
           fullWidth
-          autoFocus
+          autoFocus={focar}
           type="search"
           value={texto}
           onChange={digitar}
@@ -143,7 +140,6 @@ export const Adicionar = () => {
                 <Box
                   component={Link}
                   to={`/album/${album.mbid}`}
-                  state={ORIGEM}
                   sx={AdicionarStyles.linha}
                 >
                   <Box sx={AdicionarStyles.capa}>

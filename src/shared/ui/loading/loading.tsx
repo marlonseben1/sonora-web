@@ -1,7 +1,7 @@
 import { alpha, Box } from '@mui/material';
 import { useEffect } from 'react';
+import { TextoOculto } from 'shared/ui/textoOculto';
 import { create } from 'zustand';
-import { TextoOculto } from '../textoOculto';
 import { DiscoLoading } from './discoLoading';
 import { LoadingTextos } from './loading.static';
 

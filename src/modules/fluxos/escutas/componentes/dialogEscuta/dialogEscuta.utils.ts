@@ -16,7 +16,8 @@ export const getMensagemDoCampo = (
   campo: keyof CamposEscuta,
   codigo: string,
 ) => {
-  const doCampo = DialogEscutaTextos.campos[campo] ?? {};
+  // O código vem da API: só os conhecidos têm texto, e hasOwn não cai em propriedade herdada.
+  const doCampo: Record<string, string> = DialogEscutaTextos.campos[campo];
 
   return Object.hasOwn(doCampo, codigo)
     ? doCampo[codigo]
@@ -28,7 +29,9 @@ export const getTextoDoErro = (erro: unknown): TextoErro => {
   const { title, payload, description } = normalize(erro);
   const codigo = payload?.codigo ?? '';
 
-  return Object.hasOwn(DialogEscutaTextos.erros, codigo)
-    ? DialogEscutaTextos.erros[codigo]
+  const erros: Record<string, TextoErro> = DialogEscutaTextos.erros;
+
+  return Object.hasOwn(erros, codigo)
+    ? erros[codigo]
     : { titulo: title, texto: description };
 };

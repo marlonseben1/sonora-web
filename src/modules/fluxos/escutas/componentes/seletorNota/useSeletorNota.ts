@@ -1,40 +1,47 @@
-import type { KeyboardEvent, MouseEvent } from 'react';
+import { type ChangeEvent, type MouseEvent, useId } from 'react';
 import { formatarNota } from '../../formatarNota';
+import { NOTA_MIN } from './seletorNota.constants';
 import { SeletorNotaTextos } from './seletorNota.static';
 import type { SeletorNotaProps } from './seletorNota.types';
-import { getNotaDaTecla, getNotaDoToque } from './seletorNota.utils';
+import { getNotaDoToque } from './seletorNota.utils';
 
-export const useSeletorNota = ({ nota, aoMudar, erro }: SeletorNotaProps) => {
+export const useSeletorNota = ({
+  nota,
+  erro,
+  aoMudar,
+  desabilitado,
+}: SeletorNotaProps) => {
+  const idDica = useId();
   const deCinco = nota && SeletorNotaTextos.deCinco(formatarNota(nota));
   const valorTexto = deCinco || SeletorNotaTextos.semNota;
   const dica = erro ?? (deCinco || SeletorNotaTextos.dica);
-  // Sem nota, as estrelas ficam vazias e o slider no zero (o leitor de tela diz "Sem nota").
+  // Sem nota, as estrelas ficam vazias e o controle no zero (o leitor de tela diz "Sem nota").
   const cheias = nota ?? 0;
-  const valorAgora = cheias / 2;
   const temErro = Boolean(erro);
+  // Com a nota escolhida, a dica repete o valor que o controle já anuncia.
+  const descricao = erro || !nota ? idDica : undefined;
 
   const aoTocar = (evento: MouseEvent<HTMLElement>) => {
+    if (desabilitado) {
+      return;
+    }
     const { left, width } = evento.currentTarget.getBoundingClientRect();
 
     aoMudar(getNotaDoToque((evento.clientX - left) / width));
   };
 
-  const aoTeclar = (evento: KeyboardEvent<HTMLElement>) => {
-    const nova = getNotaDaTecla(nota, evento.key);
-
-    if (nova !== null) {
-      evento.preventDefault();
-      aoMudar(nova);
-    }
-  };
+  // O zero é só o "sem nota" do começo: voltar até ele fica em meia estrela.
+  const aoDeslizar = (evento: ChangeEvent<HTMLInputElement>) =>
+    aoMudar(Math.max(NOTA_MIN, Number(evento.target.value)));
 
   return {
     dica,
+    idDica,
     cheias,
     aoTocar,
     temErro,
-    aoTeclar,
-    valorAgora,
+    descricao,
+    aoDeslizar,
     valorTexto,
   };
 };

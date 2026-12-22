@@ -57,12 +57,11 @@ export const DialogEscutaStyles = {
   erroCampo: { mt: -2 },
   comentario: {
     '& .MuiOutlinedInput-root': { bgcolor: 'background.default' },
-  },
-  contador: {
-    mt: -2,
-    alignSelf: 'flex-end',
-    fontSize: '0.78rem',
-    color: 'text.secondary',
+    // Sem erro, o texto embaixo é o contador, à direita.
+    '& .MuiFormHelperText-root:not(.Mui-error)': {
+      textAlign: 'right',
+      color: 'text.secondary',
+    },
   },
   botoes: { display: 'flex', gap: 2.5 },
   cancelar: { flex: 1 },

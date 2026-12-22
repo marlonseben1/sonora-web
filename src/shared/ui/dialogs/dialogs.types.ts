@@ -13,6 +13,7 @@ export type DialogControle<R> = {
 export type DialogAberto = {
   id: number;
   aberto: boolean;
+  fechar: () => void;
   renderizar: (aberto: boolean) => ReactNode;
 };
 

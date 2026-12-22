@@ -41,7 +41,10 @@ const open = <P extends object, R>(
     const renderizar = (aberto: boolean) =>
       createElement(Componente, { ...props, aberto, fechar, aoSair });
 
-    alterar((lista) => [...lista, { id, aberto: true, renderizar }]);
+    alterar((lista) => [
+      ...lista,
+      { id, aberto: true, fechar: () => fechar(), renderizar },
+    ]);
   });
 
 export const Dialogs = {
@@ -49,4 +52,12 @@ export const Dialogs = {
   /** Pergunta antes de uma ação: `true` só se a pessoa confirmar. */
   confirm: async (opcoes: OpcoesConfirmacao) =>
     (await open(DialogConfirmacao, opcoes)) === true,
+  /** Fecha tudo sem resultado: quando a sessão acaba, nada pode ficar por cima da tela de Entrar. */
+  fecharTodos: () => {
+    for (const dialog of DialogsStore.getState().abertos) {
+      if (dialog.aberto) {
+        dialog.fechar();
+      }
+    }
+  },
 };

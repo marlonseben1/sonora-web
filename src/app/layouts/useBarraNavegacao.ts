@@ -9,7 +9,6 @@ export const useBarraNavegacao = () => {
   const origem = getOrigemAlbum(pathname, state);
   // undefined tira o atributo do HTML; o estilo marca quem tem `data-origem`.
   const doPerfil = origem === 'perfil' || undefined;
-  const doDiario = origem === 'diario' || undefined;
 
-  return { conta, doPerfil, doDiario };
+  return { conta, doPerfil };
 };

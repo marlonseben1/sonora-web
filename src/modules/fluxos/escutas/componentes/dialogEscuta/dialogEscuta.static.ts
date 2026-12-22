@@ -41,7 +41,7 @@ export const DialogEscutaTextos = {
       caractereInvalido:
         'O comentário tem um caractere que não dá para salvar.',
     },
-  } as Record<string, Record<string, string>>,
+  } satisfies Record<string, Record<string, string>>,
   campoInvalido: 'Confira este campo.',
   erros: {
     escutaNaoEncontrada: {
@@ -52,5 +52,5 @@ export const DialogEscutaTextos = {
       titulo: 'Álbum não encontrado',
       texto: 'Ele pode ter saído do catálogo.',
     },
-  } as Record<string, TextoErro>,
+  } satisfies Record<string, TextoErro>,
 };
