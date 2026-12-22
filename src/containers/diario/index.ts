@@ -1,0 +1,1 @@
+export { Diario } from './diario';

@@ -148,7 +148,7 @@ export const useDialogEscuta = ({
 
     Notify.erro(tituloErro, { descricao: texto });
     if (payload?.codigo === 'escutaNaoEncontrada') {
-      Escutas.recarregarDoAlbum(album.mbid);
+      Escutas.recarregar(album.mbid);
       sair();
     }
   };

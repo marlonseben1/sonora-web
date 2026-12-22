@@ -39,7 +39,7 @@
 - As rotas só aparecem depois de o site tentar voltar à sessão pelo cookie (disco girando enquanto isso): sem sessão, as de logado levam a `/entrar` (com `voltarPara`, menos depois de Sair); logado, `/entrar` leva a `/`; com o onboarding pendente, só `/primeiro-acesso` (a rota do onboarding; o nome vem da API), guardando a página aberta no `voltarPara`; ao concluir, segue para ela (ou `/`).
 - Logado abrindo `/@seu-proprio-usuario` vê o próprio perfil com o botão Editar.
 - O roteador não casa `/@:nomeUsuario` (pedaço fixo dentro do segmento): a rota é `/:perfil` e a tela confere o `@`; sem ele, leva a `/`. As rotas fixas (`/adicionar`, `/diario`, `/conta`…) ganham da dinâmica.
-- **Provisório**: até cada tela existir, `/diario` e `/perfil/editar` mostram "Em breve" (com "Voltar ao início"), e a Conta tem só **Sair**. Álbum, Editar perfil e Conta ficam sem a barra inferior no celular.
+- **Provisório**: até cada tela existir, `/perfil/editar` mostra "Em breve" (com "Voltar ao início"), e a Conta tem só **Sair**. Álbum, Editar perfil e Conta ficam sem a barra inferior no celular.
 
 ## 3. Telas
 
@@ -101,10 +101,11 @@
 - Toasts: "Escuta salva", "Escuta atualizada", "Escuta excluída". Erro de campo da API vai para o campo; escuta que sumiu, álbum não encontrado, catálogo fora do ar e sem conexão viram toast.
 
 ### H. Diário
-- Agrupado por mês ("Dezembro de 2026") e dia ("Hoje · 15 dez", "12 dez").
-- Cada linha: capa pequena, título, artista, nota em estrelas, ícone se tem comentário.
-- Rolagem infinita (cursor).
-- Vazio: "Seu diário começa na primeira escuta" + ação → Adicionar.
+- Agrupado por mês ("Dezembro de 2026") e dia ("Hoje · 15 dez", "Ontem · 14 dez", "12 dez").
+- Cada linha: capa pequena, título, artista, nota em estrelas, ícone se tem comentário. Tocar abre a edição da escuta (não leva ao Álbum); salvar ou excluir atualiza a lista.
+- Rolagem infinita (cursor): a página seguinte é pedida antes de o fim da lista aparecer, com linhas de esqueleto no fim enquanto chega. Se ela falhar, a lista para de pedir e mostra "Não deu para carregar as escutas mais antigas." com **Tentar de novo**.
+- Carregando: linhas de esqueleto. Sem conexão e erro: mensagem com **Tentar de novo**.
+- Vazio: "Seu diário começa na primeira escuta" / "Registre o primeiro álbum que você ouvir e ele aparece aqui, separado por dia." + **Registrar um álbum** → Adicionar.
 
 ### I. Editar perfil
 - Cabeçalho com **Cancelar** e **Salvar**.
