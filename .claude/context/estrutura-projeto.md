@@ -85,6 +85,8 @@ isso fica para a revisão.
 | `shared/ui/notify` | Toast (`sonner`): sucesso curto, erro com o texto do `normalize` |
 | `shared/ui/emptyState` | `EmptyState`: vazio, sem conexão, erro, não encontrado (ícone na bola, título, texto, ações) |
 | `shared/ui/avatar` | `AvatarInicial`: círculo com a inicial do nome (perfil e rodapé da barra lateral) |
+| `shared/ui/tituloSecao` | `TituloSecao`: título de seção com uma contagem ou um link ao lado |
+| `shared/ui/textoOculto` | `TextoOculto`: texto só para o leitor de tela |
 | `shared/errors` | `normalize(erro)` → `{ title, description, kind, recognized, statusCode, payload }` a partir do envelope `{ erro: { codigo, mensagem, tipo, campos } }` |
 | `shared/lib` | Cliente axios (interceptor: erro vira `Error` com `statusCode`, 401 chama o handler de sessão) e `queryClient` |
 | `shared/rules` | `createRule(nome, regra)` e `composeRules([...])` para as `rules` do React Hook Form |

@@ -1,0 +1,1 @@
+export { Adicionar } from './adicionar';

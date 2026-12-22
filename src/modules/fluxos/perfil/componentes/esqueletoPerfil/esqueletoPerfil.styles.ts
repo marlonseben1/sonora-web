@@ -7,18 +7,6 @@ const bloco: SxProps<Theme> = {
 };
 
 export const EsqueletoPerfilStyles = {
-  carregando: {
-    // Em string: no sx do MUI, width 1 seria 100%.
-    position: 'absolute',
-    width: '1px',
-    height: '1px',
-    m: '-1px',
-    p: 0,
-    border: 0,
-    overflow: 'hidden',
-    clipPath: 'inset(50%)',
-    whiteSpace: 'nowrap',
-  },
   cabecalho: { display: 'flex', alignItems: 'center', gap: 4 },
   nomes: { flex: 1 },
   bloco,

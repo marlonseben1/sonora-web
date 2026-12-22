@@ -1,0 +1,1 @@
+export { TextoOculto } from './textoOculto';

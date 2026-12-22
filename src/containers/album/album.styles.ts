@@ -1,0 +1,153 @@
+import type { SxProps, Theme } from '@mui/material/styles';
+
+const esqueleto: SxProps<Theme> = {
+  bgcolor: 'background.paper',
+  transform: 'none',
+};
+
+export const AlbumStyles = {
+  pagina: { display: 'flex', flexDirection: 'column', gap: { xs: 6, md: 8 } },
+  topo: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 2,
+    // O ícone de voltar alinha com o conteúdo, não a borda do botão.
+    ml: { xs: -2, md: -3 },
+    mr: { xs: -2, md: 0 },
+  },
+  voltar: { width: 44, height: 44, color: 'text.primary' },
+  topoTitulo: {
+    flex: 1,
+    textAlign: { xs: 'center', md: 'left' },
+    fontFamily: (tema) => tema.typography.h1.fontFamily,
+    fontSize: { xs: '1.125rem', md: '1.375rem' },
+    fontWeight: 700,
+  } satisfies SxProps<Theme>,
+  // Só no celular: equilibra o botão de voltar para o título ficar no centro.
+  topoEspaco: { width: 44, display: { md: 'none' } },
+  falha: { flex: 1, display: 'grid', placeItems: 'center' },
+  colunas: {
+    display: 'grid',
+    gridTemplateColumns: {
+      xs: 'minmax(0, 1fr)',
+      md: 'minmax(300px, 360px) minmax(0, 1fr)',
+    },
+    gap: { xs: 8, md: 14 },
+    alignItems: 'start',
+  },
+  coluna: { display: 'flex', flexDirection: 'column', gap: 7 },
+  cabecalho: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: { xs: 'center', md: 'flex-start' },
+    textAlign: { xs: 'center', md: 'left' },
+    gap: 1.5,
+  },
+  capa: {
+    width: { xs: 220, md: 1 },
+    mb: { xs: 2.5, md: 3.5 },
+    borderRadius: '6px',
+    boxShadow: '0 18px 40px -18px rgb(0 0 0 / 0.6)',
+  },
+  titulo: { fontSize: { xs: '1.625rem', md: '1.875rem' }, lineHeight: 1.15 },
+  tipo: { fontSize: '0.875rem', color: 'text.secondary' },
+  secao: { display: 'flex', flexDirection: 'column', gap: 3 },
+  notaAtual: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    py: 3,
+    px: 3.5,
+    borderRadius: 1,
+    border: 1,
+    borderColor: 'divider',
+    bgcolor: 'background.paper',
+  },
+  notaAtualRotulo: { fontSize: '0.875rem', color: 'text.secondary' },
+  notaAtualValor: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 2,
+    fontWeight: 700,
+  },
+  lista: {
+    m: 0,
+    p: 0,
+    listStyle: 'none',
+    display: 'flex',
+    flexDirection: 'column',
+  },
+  escuta: {
+    width: 1,
+    display: 'flex',
+    alignItems: 'center',
+    gap: 3,
+    minHeight: 64,
+    py: 2,
+    px: { md: 3 },
+    mx: { md: -3 },
+    borderRadius: { md: 1 },
+    // O <button> não herda a fonte da página.
+    font: 'inherit',
+    color: 'text.primary',
+    textAlign: 'left',
+    '@media (hover: hover)': {
+      '&:hover': { bgcolor: 'action.hover' },
+    },
+  },
+  escutaTextos: {
+    flex: 1,
+    minWidth: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '2px',
+  },
+  escutaData: { fontWeight: 500 },
+  escutaComentario: { fontSize: '0.875rem', overflowWrap: 'anywhere' },
+  avisoEscutas: {
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 2.5,
+    fontSize: '0.875rem',
+    color: 'text.secondary',
+  },
+  disco: {
+    mt: 2,
+    fontSize: '0.8125rem',
+    fontWeight: 600,
+    color: 'text.secondary',
+  },
+  faixa: {
+    display: 'flex',
+    gap: 3,
+    py: 2.5,
+    fontSize: '0.875rem',
+    borderBottom: 1,
+    borderColor: 'divider',
+    '&:last-of-type': { borderBottom: 0 },
+  },
+  faixaNumero: {
+    width: 20,
+    flex: 'none',
+    textAlign: 'right',
+    color: 'text.secondary',
+    fontVariantNumeric: 'tabular-nums',
+  },
+  faixaTitulo: { flex: 1, minWidth: 0, overflowWrap: 'anywhere' },
+  faixaDuracao: { color: 'text.secondary', fontVariantNumeric: 'tabular-nums' },
+  esqueleto,
+  esqueletoCapa: [
+    esqueleto,
+    {
+      width: { xs: 220, md: 1 },
+      height: 'auto',
+      aspectRatio: '1',
+      mx: { xs: 'auto', md: 0 },
+    },
+  ] satisfies SxProps<Theme>,
+  esqueletoTitulo: [
+    esqueleto,
+    { mx: { xs: 'auto', md: 0 } },
+  ] satisfies SxProps<Theme>,
+};

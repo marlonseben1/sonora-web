@@ -26,6 +26,11 @@ export const ErrosTextos = {
       title: 'Muitas tentativas',
       description: 'Espere um pouco e tente de novo.',
     },
+    catalogoIndisponivel: {
+      title: 'Catálogo fora do ar',
+      description:
+        'O MusicBrainz não respondeu agora. Tente em alguns minutos.',
+    },
     erroInterno: {
       title: 'Algo deu errado',
       description: 'Tente de novo em alguns instantes.',

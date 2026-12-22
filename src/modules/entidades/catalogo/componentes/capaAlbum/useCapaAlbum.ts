@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { http } from 'shared/lib';
 import { MARGEM_ANTES_DE_APARECER } from './capaAlbum.constants';
-import type { ResultadoCapa } from './capaAlbum.types';
+import type { CapaAlbumProps, ResultadoCapa } from './capaAlbum.types';
+import { getCapaNoTamanho } from './capaAlbum.utils';
 
 const SEM_RESULTADO = { blob: null, falhou: false };
 
@@ -10,7 +11,11 @@ const SEM_RESULTADO = { blob: null, falhou: false };
  * da tela e mostrada como blob, liberado ao sair. A do Cover Art Archive vai direto no `<img>`.
  * Sem capa, ou se o download ou a imagem falharem, a tela mostra o placeholder.
  */
-export const useCapaAlbum = (capaUrl: string | null) => {
+export const useCapaAlbum = (
+  capaDe250: string | null,
+  tamanho: NonNullable<CapaAlbumProps['tamanho']>,
+) => {
+  const capaUrl = getCapaNoTamanho(capaDe250, tamanho);
   const guardada = capaUrl?.startsWith('/') ?? false;
   const caixa = useRef<HTMLDivElement>(null);
   // O resultado guarda de qual endereço veio: se o perfil voltar com outra capa (ou outra versão),

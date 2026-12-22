@@ -1,5 +1,5 @@
 import { Box, Typography } from '@mui/material';
-import { TituloSecao } from '../tituloSecao/tituloSecao';
+import { TituloSecao } from 'shared/ui/tituloSecao';
 import { DistribuicaoNotasTextos } from './distribuicaoNotas.static';
 import { DistribuicaoNotasStyles } from './distribuicaoNotas.styles';
 import type { DistribuicaoNotasProps } from './distribuicaoNotas.types';

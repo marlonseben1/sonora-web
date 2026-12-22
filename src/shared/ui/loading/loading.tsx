@@ -1,6 +1,7 @@
 import { alpha, Box } from '@mui/material';
 import { useEffect } from 'react';
 import { create } from 'zustand';
+import { TextoOculto } from '../textoOculto';
 import { DiscoLoading } from './discoLoading';
 import { LoadingTextos } from './loading.static';
 
@@ -61,20 +62,7 @@ export const LoadingHost = () => {
         bgcolor: alpha(theme.palette.background.default, 0.72),
       })}
     >
-      {/* Fora da tela, mas lido pelo leitor de tela: aria-label num elemento vazio nem sempre é anunciado. */}
-      <Box
-        component="span"
-        sx={{
-          position: 'absolute',
-          width: '1px',
-          height: '1px',
-          overflow: 'hidden',
-          clip: 'rect(0 0 0 0)',
-          whiteSpace: 'nowrap',
-        }}
-      >
-        {LoadingTextos.carregando}
-      </Box>
+      <TextoOculto>{LoadingTextos.carregando}</TextoOculto>
       <DiscoLoading />
     </Box>
   );

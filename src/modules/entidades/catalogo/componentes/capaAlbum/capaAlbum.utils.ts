@@ -10,3 +10,10 @@ export const getCorDoMbid = (mbid: string) => {
   }
   return `hsl(${soma} 32% 34%)`;
 };
+
+/**
+ * A API devolve sempre o endereço da capa de 250 px, guardada (`/v1/albuns/…/capa/250?v=…`) ou do
+ * Cover Art Archive (`…/front-250`); os dois têm a de 500 px no mesmo endereço, trocando o tamanho.
+ */
+export const getCapaNoTamanho = (capaUrl: string | null, tamanho: 250 | 500) =>
+  capaUrl?.replace(/(\/capa\/|\/front-)250\b/, `$1${tamanho}`) ?? null;

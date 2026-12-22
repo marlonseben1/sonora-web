@@ -6,9 +6,9 @@ import type { CapaAlbumProps } from './capaAlbum.types';
 import { useCapaAlbum } from './useCapaAlbum';
 
 /** Capa quadrada que ocupa a largura do pai; sem capa, a inicial sobre a cor do álbum. */
-export const CapaAlbum = ({ album }: CapaAlbumProps) => {
+export const CapaAlbum = ({ album, tamanho = 250 }: CapaAlbumProps) => {
   const { mbid, titulo, capaUrl } = album;
-  const { src, caixa, semCapa, aoFalhar } = useCapaAlbum(capaUrl);
+  const { src, caixa, semCapa, aoFalhar } = useCapaAlbum(capaUrl, tamanho);
 
   return (
     <Box
