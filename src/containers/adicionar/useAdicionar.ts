@@ -1,4 +1,4 @@
-import { CatalogoQuery } from 'modules/entidades/catalogo';
+import { ESPERA_BUSCA_MS } from 'modules/entidades/catalogo';
 import {
   type ChangeEvent,
   type FormEvent,
@@ -8,11 +8,6 @@ import {
   useState,
 } from 'react';
 import { useSearchParams } from 'react-router';
-import { normalize } from 'shared/errors';
-import { Notify } from 'shared/ui/notify';
-import { ESPERA_BUSCA_MS, MIN_LETRAS } from './adicionar.constants';
-import type { SituacaoBusca } from './adicionar.types';
-import { getResultados } from './adicionar.utils';
 
 /**
  * Busca no catálogo enquanto a pessoa digita. O texto buscado fica na URL (`?q=`), trocando a
@@ -29,20 +24,6 @@ export const useAdicionar = () => {
   const busca = q.trim();
   // Voltando do Álbum com a busca na tela, o foco abriria o teclado por cima dos resultados.
   const focar = !q;
-  const curto = texto.trim().length < MIN_LETRAS;
-  const pronta = busca.length >= MIN_LETRAS;
-  const {
-    data,
-    error,
-    refetch,
-    isFetching,
-    hasNextPage,
-    fetchNextPage,
-    isFetchingNextPage,
-  } = CatalogoQuery.useBusca(busca, { enabled: pronta });
-  const resultados = getResultados(data?.pages);
-  const falha = error ? normalize(error) : undefined;
-
   const escrever = (valor: string) => {
     escrito.current = valor;
     setParametros(valor ? { q: valor } : {}, { replace: true });
@@ -69,22 +50,6 @@ export const useAdicionar = () => {
     return () => clearTimeout(espera);
   }, [texto, q]);
 
-  // Uma falha ao pedir mais resultados não tira da tela os que já vieram.
-  let situacao: SituacaoBusca = 'resultados';
-  if (curto) {
-    situacao = 'dica';
-  } else if (!pronta || (!data && !error)) {
-    situacao = 'carregando';
-  } else if (!data && falha?.kind === 'rede') {
-    situacao = 'semConexao';
-  } else if (!data && falha?.payload?.codigo === 'catalogoIndisponivel') {
-    situacao = 'foraDoAr';
-  } else if (!data) {
-    situacao = 'erro';
-  } else if (resultados.length === 0) {
-    situacao = 'vazio';
-  }
-
   const digitar = (evento: ChangeEvent<HTMLInputElement>) =>
     setTexto(evento.target.value);
 
@@ -95,32 +60,12 @@ export const useAdicionar = () => {
     campo.current?.blur();
   };
 
-  const tentarDeNovo = () => void refetch();
-
-  const maisResultados = async () => {
-    const resposta = await fetchNextPage();
-
-    if (resposta.isError) {
-      const { title, description } = normalize(resposta.error);
-
-      Notify.erro(title, { descricao: description });
-    }
-  };
-
   return {
     busca,
     campo,
-    falha,
     focar,
     texto,
     enviar,
     digitar,
-    situacao,
-    isFetching,
-    resultados,
-    hasNextPage,
-    tentarDeNovo,
-    maisResultados,
-    isFetchingNextPage,
   };
 };

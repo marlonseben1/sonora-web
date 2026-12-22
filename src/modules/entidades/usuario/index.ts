@@ -1,7 +1,15 @@
+export { useDisponibilidadeNomeUsuario } from './useDisponibilidadeNomeUsuario';
 export { Usuario } from './usuario';
 export {
-  FORMATO_NOME_USUARIO,
-  TAMANHO_MAX_NOME_EXIBICAO,
+  COR_DO_TOM,
+  TAMANHO_MAX_BIO,
   TAMANHO_MAX_NOME_USUARIO,
 } from './usuario.constants';
+export { UsuarioRules } from './usuario.rules';
+export { UsuarioTextos } from './usuario.static';
+export type {
+  AlbumFavorito,
+  AlteracaoConta,
+  Conta,
+} from './usuario.types';
 export { UsuarioQuery } from './usuarioQuery';

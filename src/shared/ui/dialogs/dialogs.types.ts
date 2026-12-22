@@ -30,3 +30,14 @@ export type OpcoesConfirmacao = {
 
 export type DialogConfirmacaoProps = OpcoesConfirmacao &
   DialogControle<boolean>;
+
+/** Opções do `useVoltarFechaDialog`. */
+export type OpcoesVoltarFechaDialog<R> = {
+  /** Marca, no `history.state`, a entrada que o dialog empurra ao abrir. Uma por dialog. */
+  chave: string;
+  fechar: (resultado?: R) => void;
+  /** Se o Voltar fecha agora; sem ela, fecha sempre. */
+  podeFechar?: () => boolean;
+  /** O Voltar não fechou: a entrada volta, e o dialog decide o que fazer (perguntar, por exemplo). */
+  aoRecusar?: () => void;
+};

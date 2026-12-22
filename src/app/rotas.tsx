@@ -2,7 +2,7 @@ import { Adicionar } from 'containers/adicionar';
 import { Album } from 'containers/album';
 import { Conta } from 'containers/conta';
 import { Diario } from 'containers/diario';
-import { EmBreve } from 'containers/emBreve';
+import { EditarPerfil } from 'containers/editarPerfil';
 import { Entrar } from 'containers/entrar';
 import { EntrarConcluido } from 'containers/entrarConcluido';
 import { Onboarding } from 'containers/onboarding';
@@ -40,7 +40,7 @@ export const rotas = createBrowserRouter([
             element: <LayoutLogado sub />,
             children: [
               { path: '/album/:mbid', element: <Album /> },
-              { path: '/perfil/editar', element: <EmBreve /> },
+              { path: '/perfil/editar', element: <EditarPerfil /> },
               { path: '/conta', element: <Conta /> },
             ],
           },
