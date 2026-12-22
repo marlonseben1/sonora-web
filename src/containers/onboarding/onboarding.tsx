@@ -10,15 +10,19 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { TAMANHO_MAX_NOME_USUARIO } from 'modules/entidades/usuario';
+import {
+  COR_DO_TOM,
+  TAMANHO_MAX_NOME_USUARIO,
+  UsuarioRules,
+  UsuarioTextos,
+} from 'modules/entidades/usuario';
 import { Controller } from 'react-hook-form';
-import { COR_DO_TOM } from './onboarding.constants';
 import { OnboardingRules } from './onboarding.rules';
 import { OnboardingTextos } from './onboarding.static';
 import type { CampoProps } from './onboarding.types';
 import { useOnboarding } from './useOnboarding';
 
-const { nomeUsuario: TextosUsuario, nomeExibicao: TextosExibicao } =
+const { nomeUsuario: AjudaUsuario, nomeExibicao: AjudaExibicao } =
   OnboardingTextos;
 
 const Campo = (props: CampoProps) => (
@@ -83,14 +87,14 @@ export const Onboarding = () => {
         <Controller
           name="nomeUsuario"
           control={control}
-          rules={OnboardingRules.nomeUsuario}
+          rules={UsuarioRules.nomeUsuario}
           render={({ field: { ref, onChange, ...field } }) => (
-            <Campo id="nomeUsuario" rotulo={TextosUsuario.rotulo}>
+            <Campo id="nomeUsuario" rotulo={UsuarioTextos.nomeUsuario.rotulo}>
               <TextField
                 {...field}
                 id="nomeUsuario"
                 inputRef={ref}
-                // Como no protótipo: o nome de usuário só tem minúsculas.
+                // O nome de usuário só aceita minúsculas: a maiúscula digitada já vira minúscula.
                 onChange={(evento) =>
                   onChange(evento.target.value.toLowerCase())
                 }
@@ -112,8 +116,8 @@ export const Onboarding = () => {
                       component="span"
                       sx={{ display: 'block', color: 'text.secondary' }}
                     >
-                      {sugerido && TextosUsuario.sugerido}
-                      {TextosUsuario.trocaEm30Dias}
+                      {sugerido && AjudaUsuario.sugerido}
+                      {AjudaUsuario.trocaEm30Dias}
                     </Box>
                   </>
                 }
@@ -137,16 +141,16 @@ export const Onboarding = () => {
         <Controller
           name="nomeExibicao"
           control={control}
-          rules={OnboardingRules.nomeExibicao}
+          rules={UsuarioRules.nomeExibicao}
           render={({ field: { ref, ...field }, fieldState }) => (
-            <Campo id="nomeExibicao" rotulo={TextosExibicao.rotulo}>
+            <Campo id="nomeExibicao" rotulo={UsuarioTextos.nomeExibicao.rotulo}>
               <TextField
                 {...field}
                 id="nomeExibicao"
                 inputRef={ref}
                 fullWidth
                 error={Boolean(fieldState.error)}
-                helperText={fieldState.error?.message ?? TextosExibicao.ajuda}
+                helperText={fieldState.error?.message ?? AjudaExibicao.ajuda}
               />
             </Campo>
           )}

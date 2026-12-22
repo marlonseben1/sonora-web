@@ -1,5 +1,5 @@
 import AddRounded from '@mui/icons-material/AddRounded';
-import { Box, Typography } from '@mui/material';
+import { Box, ButtonBase, Typography } from '@mui/material';
 import { CapaAlbum } from 'modules/entidades/catalogo';
 import { Link } from 'react-router';
 import { TituloSecao } from 'shared/ui/tituloSecao';
@@ -9,12 +9,16 @@ import { Top4Textos } from './top4.static';
 import { Top4Styles } from './top4.styles';
 import type { Top4Props } from './top4.types';
 import { getPosicoesLivres } from './top4.utils';
+import { useTop4 } from './useTop4';
 
 /**
  * Os favoritos em ordem; as posições livres ficam tracejadas. No seu perfil cada uma tem um "+"
- * que abre o Editar perfil, onde o top 4 é montado.
+ * que abre o Escolher álbum; reordenar e remover ficam no Editar perfil.
  */
-export const Top4 = ({ favoritos, ehVoce }: Top4Props) => {
+export const Top4 = (props: Top4Props) => {
+  const { adicionar } = useTop4(props);
+  const { favoritos, ehVoce } = props;
+
   return (
     <Box component="section" sx={Top4Styles.secao}>
       <TituloSecao
@@ -42,14 +46,13 @@ export const Top4 = ({ favoritos, ehVoce }: Top4Props) => {
         {getPosicoesLivres(favoritos.length).map((posicao) =>
           ehVoce ? (
             <li key={posicao}>
-              <Box
-                component={Link}
-                to="/perfil/editar"
+              <ButtonBase
                 aria-label={Top4Textos.adicionar}
+                onClick={() => void adicionar()}
                 sx={Top4Styles.livreAdicionar}
               >
                 <AddRounded />
-              </Box>
+              </ButtonBase>
             </li>
           ) : (
             <Box

@@ -1,8 +1,5 @@
-import { getNomeDoTipo } from 'modules/entidades/catalogo';
-import type { components } from 'shared/api';
-
-type AlbumResumo = components['schemas']['AlbumResumo'];
-type PaginaBusca = components['schemas']['PaginaBusca'];
+import type { AlbumResumo, PaginaBusca } from '../../catalogo.types';
+import { getNomeDoTipo } from '../../catalogo.utils';
 
 /** "Álbum · Radiohead · 1997" (sem o ano quando ele não é conhecido). */
 export const getLinhaDoResultado = ({

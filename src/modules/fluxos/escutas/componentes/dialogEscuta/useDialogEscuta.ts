@@ -1,8 +1,8 @@
 import { Fade, Slide, useMediaQuery, useTheme } from '@mui/material';
-import { useEffect, useEffectEvent, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { normalize } from 'shared/errors';
-import { Dialogs } from 'shared/ui/dialogs';
+import { Dialogs, useVoltarFechaDialog } from 'shared/ui/dialogs';
 import { Notify } from 'shared/ui/notify';
 import { Escutas } from '../../escutas';
 import {
@@ -19,18 +19,6 @@ import {
 } from './dialogEscuta.utils';
 
 type Pergunta = Parameters<typeof Dialogs.confirm>[0];
-
-const naEntradaDoModal = () => Boolean(window.history.state?.[CHAVE_HISTORICO]);
-
-// Sem empurrar duas vezes: no StrictMode o efeito roda de novo, e o Voltar tem de fechar de primeira.
-const marcarEntrada = () => {
-  if (!naEntradaDoModal()) {
-    window.history.pushState(
-      { ...window.history.state, [CHAVE_HISTORICO]: true },
-      '',
-    );
-  }
-};
 
 /**
  * Registrar ou editar uma escuta. Abrir o modal empurra uma entrada no histórico, para o Voltar do
@@ -57,8 +45,6 @@ export const useDialogEscuta = ({
   const comentario = useWatch({ control, name: 'comentario' });
   const [excluindo, setExcluindo] = useState(false);
   const idErroData = useId();
-  // Já fechando: o Voltar que a saída provoca não pode ser tratado como um pedido de fechar.
-  const saindo = useRef(false);
   const perguntando = useRef(false);
   // O campo que a API recusou: o foco só vai para ele quando o envio acaba, porque até lá os campos
   // estão desabilitados e o navegador não foca um campo desabilitado.
@@ -81,13 +67,13 @@ export const useDialogEscuta = ({
         props: { direction: 'up' as const, onExited: aoSair },
       };
 
-  const sair = () => {
-    saindo.current = true;
-    fechar();
-    if (naEntradaDoModal()) {
-      window.history.back();
-    }
-  };
+  // Com algo alterado, ocupado ou já perguntando, o Voltar não fecha direto: passa pela pergunta.
+  const { sair } = useVoltarFechaDialog({
+    chave: CHAVE_HISTORICO,
+    fechar,
+    podeFechar: () => !alterado && !ocupado && !perguntando.current,
+    aoRecusar: () => void pedirFechar(),
+  });
 
   const perguntar = async (pergunta: Pergunta) => {
     perguntando.current = true;
@@ -106,28 +92,6 @@ export const useDialogEscuta = ({
       sair();
     }
   };
-
-  const aoVoltar = useEffectEvent(() => {
-    if (saindo.current) {
-      return;
-    }
-    if (!alterado && !ocupado && !perguntando.current) {
-      saindo.current = true;
-      fechar();
-      return;
-    }
-    // O modal continua aberto: a entrada volta, para o próximo Voltar ainda cair nele.
-    marcarEntrada();
-    void pedirFechar();
-  });
-
-  useEffect(() => {
-    const ouvir = () => aoVoltar();
-
-    marcarEntrada();
-    window.addEventListener('popstate', ouvir);
-    return () => window.removeEventListener('popstate', ouvir);
-  }, []);
 
   // Erro de campo vai para o campo; o resto vira toast. A escuta que sumiu (excluída em outro
   // aparelho) fecha o modal e atualiza a lista.

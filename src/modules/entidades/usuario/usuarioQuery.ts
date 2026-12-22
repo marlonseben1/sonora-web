@@ -14,4 +14,7 @@ export const UsuarioQuery = {
     UsuarioApi.nomeUsuarioDisponivel,
     { staleTime: 30_000 },
   ),
+
+  /** Meu top 4, em ordem e sem buracos. */
+  useFavoritos: createQuery('favoritos', UsuarioApi.favoritos),
 };

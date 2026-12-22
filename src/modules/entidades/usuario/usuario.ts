@@ -1,5 +1,6 @@
 import { queryClient } from 'shared/lib';
-import { type DadosOnboarding, UsuarioApi } from './usuarioApi';
+import type { AlteracaoConta, DadosOnboarding } from './usuario.types';
+import { UsuarioApi } from './usuarioApi';
 import { UsuarioQuery } from './usuarioQuery';
 
 export const Usuario = {
@@ -11,6 +12,20 @@ export const Usuario = {
     const conta = await UsuarioApi.concluirOnboarding(dados);
 
     queryClient.setQueryData(UsuarioQuery.useMinhaConta.queryKey(), conta);
+  },
+
+  /** Grava nomes e bio e põe no cache a conta que a API devolveu. */
+  alterarConta: async (alteracao: AlteracaoConta) => {
+    const conta = await UsuarioApi.alterarConta(alteracao);
+
+    queryClient.setQueryData(UsuarioQuery.useMinhaConta.queryKey(), conta);
+  },
+
+  /** Troca o top 4 inteiro pelos álbuns na ordem dada e guarda o que a API devolveu. */
+  salvarFavoritos: async (mbids: string[]) => {
+    const favoritos = await UsuarioApi.salvarFavoritos(mbids);
+
+    queryClient.setQueryData(UsuarioQuery.useFavoritos.queryKey(), favoritos);
   },
 
   /** Busca a conta de novo, para quando o cache ficou para trás (onboarding já concluído). */

@@ -109,7 +109,11 @@ export const ConteudoPerfil = ({ nomeUsuario }: ConteudoPerfilProps) => {
         esquerda={
           <>
             <CabecalhoPerfil perfil={perfil} />
-            <Top4 favoritos={perfil.favoritos} ehVoce={perfil.ehVoce} />
+            <Top4
+              nomeUsuario={nomeUsuario}
+              favoritos={perfil.favoritos}
+              ehVoce={perfil.ehVoce}
+            />
             {!semEscutas && (
               <DistribuicaoNotas estatisticas={perfil.estatisticas} />
             )}

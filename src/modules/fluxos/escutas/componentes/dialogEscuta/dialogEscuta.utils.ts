@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { normalize } from 'shared/errors';
+import { getTextoDoCodigo, normalize } from 'shared/errors';
 import { DialogEscutaTextos } from './dialogEscuta.static';
 import type { CamposEscuta, TextoErro } from './dialogEscuta.types';
 
@@ -16,22 +16,20 @@ export const getMensagemDoCampo = (
   campo: keyof CamposEscuta,
   codigo: string,
 ) => {
-  // O código vem da API: só os conhecidos têm texto, e hasOwn não cai em propriedade herdada.
   const doCampo: Record<string, string> = DialogEscutaTextos.campos[campo];
 
-  return Object.hasOwn(doCampo, codigo)
-    ? doCampo[codigo]
-    : DialogEscutaTextos.campoInvalido;
+  return getTextoDoCodigo(doCampo, codigo) ?? DialogEscutaTextos.campoInvalido;
 };
 
 /** Título e texto do toast de uma falha ao salvar ou excluir. */
 export const getTextoDoErro = (erro: unknown): TextoErro => {
   const { title, payload, description } = normalize(erro);
-  const codigo = payload?.codigo ?? '';
-
   const erros: Record<string, TextoErro> = DialogEscutaTextos.erros;
 
-  return Object.hasOwn(erros, codigo)
-    ? erros[codigo]
-    : { titulo: title, texto: description };
+  return (
+    getTextoDoCodigo(erros, payload?.codigo) ?? {
+      titulo: title,
+      texto: description,
+    }
+  );
 };

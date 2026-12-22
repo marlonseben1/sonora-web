@@ -24,7 +24,7 @@ app/ → containers/ → modules/fluxos/ → modules/entidades/ → shared/
 - **Entidades**: `sessao`, `catalogo`, `usuario`
 - **Fluxos**: `escutas`, `perfil`
 - **Containers**: `entrar`, `entrarConcluido`, `onboarding`, `perfil`, `perfilPublico`, `adicionar`, `album`,
-  `diario`, `editarPerfil`, `conta` (e o provisório `emBreve`, nas rotas cujas telas ainda não existem)
+  `diario`, `editarPerfil`, `conta`
 
 `shared/` nunca importa de `modules/`. Uma entidade nunca importa um fluxo. Entre fluxos, só
 **`perfil → escutas`** (o perfil mostra as estrelas e as notas das escutas, pelo `index.ts`);
@@ -81,13 +81,13 @@ isso fica para a revisão.
 | Peça | O que faz |
 |---|---|
 | `shared/ui/loading` | Pilha de bloqueios de tela com o disco girando: `Loading.while(promise)`, `Loading.show()` → `{ hide }` |
-| `shared/ui/dialogs` | `Dialogs.confirm(...)` e `Dialogs.open(Componente, payload)`, dentro ou fora do React |
+| `shared/ui/dialogs` | `Dialogs.confirm(...)` e `Dialogs.open(Componente, payload)`, dentro ou fora do React; `useVoltarFechaDialog` para o Voltar do celular fechar o dialog |
 | `shared/ui/notify` | Toast (`sonner`): sucesso curto, erro com o texto do `normalize` |
 | `shared/ui/emptyState` | `EmptyState`: vazio, sem conexão, erro, não encontrado (ícone na bola, título, texto, ações) |
 | `shared/ui/avatar` | `AvatarInicial`: círculo com a inicial do nome (perfil e rodapé da barra lateral) |
 | `shared/ui/tituloSecao` | `TituloSecao`: título de seção com uma contagem ou um link ao lado |
 | `shared/ui/textoOculto` | `TextoOculto`: texto só para o leitor de tela |
-| `shared/errors` | `normalize(erro)` → `{ title, description, kind, recognized, statusCode, payload }` a partir do envelope `{ erro: { codigo, mensagem, tipo, campos } }` |
+| `shared/errors` | `normalize(erro)` → `{ title, description, kind, recognized, statusCode, payload }` a partir do envelope `{ erro: { codigo, mensagem, tipo, campos } }`; `getTextoDoCodigo(textos, codigo)` para o texto de um código conhecido |
 | `shared/lib` | Cliente axios (interceptor: erro vira `Error` com `statusCode`, 401 chama o handler de sessão) e `queryClient` |
 | `shared/rules` | `createRule(nome, regra)` e `composeRules([...])` para as `rules` do React Hook Form |
 | `shared/queries` | `createQuery` (TanStack Query): `useX(params, { enabled })` e `useX.queryKey(params)` |

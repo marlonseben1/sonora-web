@@ -37,6 +37,7 @@ export const Top4Styles = {
   livreAdicionar: [
     livre,
     {
+      width: 1,
       '&:hover': {
         borderColor: 'text.secondary',
         color: 'text.primary',

@@ -39,7 +39,7 @@
 - As rotas só aparecem depois de o site tentar voltar à sessão pelo cookie (disco girando enquanto isso): sem sessão, as de logado levam a `/entrar` (com `voltarPara`, menos depois de Sair); logado, `/entrar` leva a `/`; com o onboarding pendente, só `/primeiro-acesso` (a rota do onboarding; o nome vem da API), guardando a página aberta no `voltarPara`; ao concluir, segue para ela (ou `/`).
 - Logado abrindo `/@seu-proprio-usuario` vê o próprio perfil com o botão Editar.
 - O roteador não casa `/@:nomeUsuario` (pedaço fixo dentro do segmento): a rota é `/:perfil` e a tela confere o `@`; sem ele, leva a `/`. As rotas fixas (`/adicionar`, `/diario`, `/conta`…) ganham da dinâmica.
-- **Provisório**: até cada tela existir, `/perfil/editar` mostra "Em breve" (com "Voltar ao início"), e a Conta tem só **Sair**. Álbum, Editar perfil e Conta ficam sem a barra inferior no celular.
+- **Provisório**: a Conta tem só **Sair**. Álbum, Editar perfil e Conta ficam sem a barra inferior no celular.
 
 ## 3. Telas
 
@@ -59,7 +59,7 @@
 
 ### C. Meu perfil
 - Cabeçalho: avatar com a inicial, nome de exibição, `@usuario`, bio, botões **Editar perfil** e **Compartilhar** (no celular abre a folha de compartilhar do sistema; no computador copia o link `/@usuario` e avisa "Link do perfil copiado").
-- **Top 4**: 4 capas em ordem (tocar abre o Álbum). Cada espaço livre fica tracejado com um botão **+** que abre o Editar perfil.
+- **Top 4**: 4 capas em ordem (tocar abre o Álbum). Cada espaço livre fica tracejado com um botão **+** que abre o **Escolher álbum**: o álbum escolhido entra no fim do top 4 e é salvo na hora ("Top 4 atualizado"), com o carregando da tela enquanto a API copia o álbum. Um álbum que já está no top 4 não muda nada. Reordenar e remover ficam no Editar perfil.
 - **Estatísticas**: total de escutas, média, distribuição das notas em 10 barras.
 - **Escutas recentes**: últimas 6 no celular e 8 no desktop, com "Ver diário".
 - Vazio (perfil novo): mensagem com ação "Registrar minha primeira escuta" → Adicionar.
@@ -108,12 +108,15 @@
 - Vazio: "Seu diário começa na primeira escuta" / "Registre o primeiro álbum que você ouvir e ele aparece aqui, separado por dia." + **Registrar um álbum** → Adicionar.
 
 ### I. Editar perfil
-- Cabeçalho com **Cancelar** e **Salvar**.
-- Nome de exibição, nome de usuário (disponibilidade ao vivo; bloqueado com a data liberada se a última escolha tiver menos de 30 dias), bio com contador.
-- **Álbuns favoritos (top 4)**: 4 posições numeradas; cada uma com capa, título, artista e **Remover**; posição vazia com **Adicionar álbum** (abre a busca em modo "escolher"). Reordenar arrastando (e com botões subir/descer para teclado e leitor de tela).
+- Cabeçalho com **Cancelar** e **Salvar**. Cancelar, o Voltar do celular ou um link com mudanças não salvas pergunta: "Descartar as mudanças?" / "O que você mudou no perfil vai se perder." / **Continuar editando** e **Descartar**. Sem mudanças, volta direto.
+- Nome de exibição, nome de usuário (disponibilidade ao vivo, "Seu nome atual" com o nome de agora; bloqueado com "Você pode trocar de novo a partir de 15 jan" se a última escolha tiver menos de 30 dias), bio com contador.
+- **Álbuns favoritos (top 4)**: 4 posições numeradas; cada uma com capa, título, artista, **Subir**, **Descer** e **Remover**; posição vazia com **Adicionar álbum**. Reordenar só pelas setas por enquanto (arrastar fica para depois). Cada mudança leva o foco ao botão que faz sentido depois dela.
+  - **Adicionar álbum** abre o modal **Escolher álbum** (tela cheia no celular, 560 px no desktop) com a mesma busca do Adicionar; tocar num resultado fecha o modal com ele. O Voltar do celular fecha o modal. Escolher um álbum que já está no top 4 leva ele para o fim.
   - Sem buracos: **Remover** faz os álbuns de baixo subirem, e as posições vazias ficam sempre no fim.
   - Ao escolher um álbum na busca, a posição já aparece preenchida com o que veio da busca (capa, título, artista). Ao mesmo tempo, o site pede o detalhe do álbum em segundo plano, sem esperar a resposta nem mostrar erro: isso faz a API copiar o álbum do MusicBrainz antes do **Salvar**. Sem isso, salvar com álbuns que ninguém abriu ainda pode levar uns 20 segundos (a API copia um de cada vez, na fila de 1 req/s ao MusicBrainz).
   - **Salvar** fica travado e com carregando enquanto grava: se a cópia em segundo plano não terminou ou falhou, a API copia o álbum no próprio salvar.
+- **Salvar** manda só o que mudou, nas duas rotas ao mesmo tempo (nomes e bio; top 4). Tudo certo: vai para o Meu perfil, no lugar da tela de editar (o Voltar de lá não reabre o formulário), já com os dados novos e "Perfil atualizado" (sem mudanças, vai sem toast). Enquanto salva, Cancelar, o link para Conta e o Voltar do celular ficam travados. Se uma parte falhar, a tela fica com o erro (no campo ou em toast) e a outra já ficou salva; salvar de novo manda só o que falta. Álbum do top 4 que não existe: "Um álbum do top 4 não foi encontrado" / "Remova-o e escolha de novo.". Álbum repetido no top 4: "Há um álbum repetido no top 4" / "Remova um deles e salve de novo.". Nome de usuário trocado antes da hora (a conta guardada estava velha): o campo trava com a data liberada e volta ao nome atual.
+- Carregando o top 4: esqueleto. Sem conexão e erro: mensagem com **Tentar de novo**.
 - **Sem "Músicas favoritas"**.
 - Link para **Conta**.
 
@@ -142,7 +145,7 @@ Vale a partir de **900 px** de largura (o `md` do MUI). Abaixo disso é a versã
 | A. Entrar | Duas colunas: disco à esquerda; nome, texto e "Continuar com Google" à direita. Sem a dica do iPhone |
 | B. Onboarding | Coluna estreita, centralizada na altura, sem barra lateral |
 | C. Meu perfil / D. Perfil de outra pessoa | Coluna esquerda (até 360 px): cabeçalho, ações, top 4, notas. Coluna direita: escutas recentes em grade (8 no desktop, 6 no celular). Os dois com a barra lateral |
-| E. Adicionar | Coluna estreita. No modo "Escolher álbum" do top 4 a barra lateral aparece com Perfil marcado |
+| E. Adicionar | Coluna estreita |
 | F. Álbum | Esquerda: capa grande, título, artista, "Registrar escuta". Direita: suas escutas e faixas. Barra lateral marca a origem, que o link guarda no `state` da rota: aberto de um perfil (o seu ou o de outra pessoa), marca Perfil. Da busca, nada fica marcado ("Registrar escuta" já é o destaque); o Diário ainda não leva ao Álbum. Aberto por link direto, nada fica marcado |
 | G. Registrar / editar escuta | **Dialog centralizado** de até 480 px, sem a alça da folha. Mesmo conteúdo e mesmas regras |
 | H. Diário | Coluna estreita (até 680 px), mesma lista do celular, com destaque ao passar o mouse |
