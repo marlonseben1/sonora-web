@@ -4,9 +4,15 @@ import type {
   Escuta,
   EscutasDoAlbum,
   NovaEscuta,
+  PaginaEscutas,
 } from './escutas.types';
 
 export const EscutasApi = {
+  diario: (cursor: string | undefined) =>
+    http
+      .get<PaginaEscutas>('/minha-conta/escutas', { params: { cursor } })
+      .then((resposta) => resposta.data),
+
   doAlbum: (mbid: string) =>
     http
       .get<EscutasDoAlbum>(`/albuns/${encodeURIComponent(mbid)}/minhas-escutas`)

@@ -4,29 +4,33 @@ import { EscutasApi } from './escutasApi';
 import { EscutasQuery } from './escutasQuery';
 
 /**
- * Busca de novo as suas escutas do álbum (e a nota atual, que a API calcula). O perfil não precisa:
- * ele é buscado de novo sempre que a tela abre.
+ * Busca de novo as suas escutas do álbum (e a nota atual, que a API calcula) e o diário. O perfil
+ * não precisa: ele é buscado de novo sempre que a tela abre.
  */
-const recarregarDoAlbum = (mbid: string) =>
+const recarregar = (mbid: string) => {
   void queryClient.invalidateQueries({
     queryKey: EscutasQuery.useDoAlbum.queryKey(mbid),
   });
+  void queryClient.invalidateQueries({
+    queryKey: EscutasQuery.useDiario.queryKey,
+  });
+};
 
 export const Escutas = {
-  recarregarDoAlbum,
+  recarregar,
 
   registrar: async (nova: NovaEscuta) => {
     await EscutasApi.registrar(nova);
-    recarregarDoAlbum(nova.albumMbid);
+    recarregar(nova.albumMbid);
   },
 
   alterar: async (id: string, mbid: string, alteracao: AlteracaoEscuta) => {
     await EscutasApi.alterar(id, alteracao);
-    recarregarDoAlbum(mbid);
+    recarregar(mbid);
   },
 
   excluir: async (id: string, mbid: string) => {
     await EscutasApi.excluir(id);
-    recarregarDoAlbum(mbid);
+    recarregar(mbid);
   },
 };

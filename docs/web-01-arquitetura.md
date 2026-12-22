@@ -18,7 +18,7 @@ Cada pacote entra **no commit que o usa pela primeira vez**, não num scaffold c
 | HTTP | axios (interceptor + `shared/errors/normalize`) + tipos gerados do OpenAPI da API (`openapi-typescript`, pelo `pnpm api:tipos`) | Primeira chamada à API |
 | Fontes | `@fontsource/space-grotesk` e `@fontsource-variable/inter` (servidas pelo site, sem Google Fonts) | Primeira tela |
 | Formulários | React Hook Form + `rules` (sem zod/yup), com `createRule`/`composeRules` de `shared/rules` no `<tela>.rules.ts` | Onboarding / Editar perfil |
-| Datas | dayjs (locale pt-br, ligado no `configurarDependencias`) | Perfis (escutas recentes); depois Diário e Registrar escuta |
+| Datas | dayjs (locale pt-br, ligado no `configurarDependencias`) | Perfis (escutas recentes), Diário e Registrar escuta |
 | Toasts | `sonner` (via `Notify` em `shared/ui`) | Primeiro feedback de ação |
 | PWA | `vite-plugin-pwa` (manifest + service worker) | Antes do primeiro teste no celular |
 | Testes | Vitest (+ Testing Library quando houver componente com regra) | Primeiro `utils/` com regra |
