@@ -7,6 +7,7 @@ import {
 import { useEffect } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
 import { normalize } from 'shared/errors';
+import { useVoltar } from 'shared/hooks';
 import type { FalhaAlbum } from './album.types';
 import { getDiscos, getTipoEAno } from './album.utils';
 
@@ -17,7 +18,8 @@ import { getDiscos, getTipoEAno } from './album.utils';
 export const useAlbum = () => {
   const { mbid = '' } = useParams();
   const navigate = useNavigate();
-  const { key, state } = useLocation();
+  const { state } = useLocation();
+  const voltar = useVoltar();
   const {
     data: album,
     error,
@@ -58,9 +60,6 @@ export const useAlbum = () => {
   const variosDiscos = discos.length > 1;
   const tipoEAno = album ? getTipoEAno(album) : '';
   const falhaEscutas = Boolean(erroEscutas) && !minhas;
-
-  // Sem página anterior no app (link aberto direto), voltar leva ao início.
-  const voltar = () => (key === 'default' ? navigate('/') : navigate(-1));
 
   const registrar = () => {
     if (album) {

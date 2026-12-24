@@ -47,7 +47,7 @@ entidade.**
 | Chamada à API, query, store, regra | `modules/<nivel>/<dominio>/` |
 | Texto de interface | `<nome>.static.ts` do container ou módulo que o mostra (`entrar.static.ts` → `EntrarTextos`) |
 | Componente ou dialog de um domínio | `modules/<nivel>/<dominio>/componentes/` |
-| Algo genérico usado por **dois ou mais** módulos | `shared/` (pasta pelo que faz: `ui/loading`, `errors`…) |
+| Algo genérico usado por **dois ou mais** módulos | `shared/` (pasta pelo que faz: `ui/loading`, `errors`, `hooks`…) |
 | Algo que conhece vários módulos (carregar dados após login, reset de stores) | `app/` |
 | Na dúvida | No módulo que usa. Só sobe para `shared/` quando um segundo módulo precisar |
 
@@ -88,6 +88,7 @@ isso fica para a revisão.
 | `shared/ui/tituloSecao` | `TituloSecao`: título de seção com uma contagem ou um link ao lado |
 | `shared/ui/textoOculto` | `TextoOculto`: texto só para o leitor de tela |
 | `shared/errors` | `normalize(erro)` → `{ title, description, kind, recognized, statusCode, payload }` a partir do envelope `{ erro: { codigo, mensagem, tipo, campos } }`; `getTextoDoCodigo(textos, codigo)` para o texto de um código conhecido |
+| `shared/hooks` | `useVoltar`: Voltar das telas sem barra inferior (volta à anterior no site; se for a primeira do site na aba, vai ao início com replace) |
 | `shared/lib` | Cliente axios (interceptor: erro vira `Error` com `statusCode`, 401 chama o handler de sessão) e `queryClient` |
 | `shared/rules` | `createRule(nome, regra)` e `composeRules([...])` para as `rules` do React Hook Form |
 | `shared/queries` | `createQuery` (TanStack Query): `useX(params, { enabled })` e `useX.queryKey(params)` |

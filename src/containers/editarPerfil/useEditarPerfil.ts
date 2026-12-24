@@ -18,8 +18,9 @@ import {
   useState,
 } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
-import { useBlocker, useLocation, useNavigate } from 'react-router';
+import { useBlocker, useNavigate } from 'react-router';
 import { getTextoDoCodigo, normalize } from 'shared/errors';
+import { useVoltar } from 'shared/hooks';
 import { Dialogs } from 'shared/ui/dialogs';
 import { Notify } from 'shared/ui/notify';
 import { CAMPOS_VAZIOS } from './editarPerfil.constants';
@@ -44,7 +45,7 @@ import {
  */
 export const useEditarPerfil = () => {
   const navigate = useNavigate();
-  const { key } = useLocation();
+  const voltar = useVoltar();
   const tema = useTheme();
   const desktop = useMediaQuery(tema.breakpoints.up('md'));
   // No celular o Salvar é texto, como o Cancelar; no desktop, o botão primário.
@@ -122,10 +123,6 @@ export const useEditarPerfil = () => {
   } else if (!favoritos) {
     situacao = 'erro';
   }
-
-  // Sem página anterior no app (link aberto direto), volta para o perfil.
-  const voltar = () =>
-    key === 'default' ? navigate('/', { replace: true }) : navigate(-1);
 
   useEffect(() => {
     montado.current = true;

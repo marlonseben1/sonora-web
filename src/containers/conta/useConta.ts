@@ -5,19 +5,18 @@ import {
   UsuarioQuery,
 } from 'modules/entidades/usuario';
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
 import { normalize } from 'shared/errors';
+import { useVoltar } from 'shared/hooks';
 import { Dialogs } from 'shared/ui/dialogs';
 import { Notify } from 'shared/ui/notify';
 import { ContaTextos } from './conta.static';
 
 /**
  * Sessões, exportação e exclusão da conta. Sair, sair de todos e excluir terminam na tela de Entrar
- * (a sessão acaba e as guardas levam até lá); enquanto uma saída está a caminho, as outras travam.
+ * (a sessão acaba e as guardas levam até lá); enquanto uma saída está a caminho, as outras ações
+ * travam, inclusive o Exportar.
  */
 export const useConta = () => {
-  const navigate = useNavigate();
-  const { key } = useLocation();
   // As guardas de rota só abrem a tela com a conta já carregada.
   const { data: conta } = UsuarioQuery.useMinhaConta();
   const { sair, saindo } = useSair();
@@ -26,10 +25,8 @@ export const useConta = () => {
   const ocupado = saindo || saindoDeTodos;
   const entrouComo = conta ? ContaTextos.entrouComo(conta.email) : undefined;
 
-  // Volta para onde a pessoa estava (Editar perfil ou, no desktop, a tela de onde abriu a Conta);
-  // aberta por link direto, vai ao perfil.
-  const voltar = () =>
-    key === 'default' ? navigate('/', { replace: true }) : navigate(-1);
+  // Volta para onde a pessoa estava (Editar perfil ou, no desktop, a tela de onde abriu a Conta).
+  const voltar = useVoltar();
 
   const sairDeTodos = async () => {
     if (ocupado || !(await Dialogs.confirm(ContaTextos.confirmarSairDeTodos))) {
@@ -47,7 +44,7 @@ export const useConta = () => {
   };
 
   const exportar = async () => {
-    if (exportando) {
+    if (exportando || ocupado) {
       return;
     }
     setExportando(true);

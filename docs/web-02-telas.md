@@ -40,6 +40,7 @@
 - Logado abrindo `/@seu-proprio-usuario` vê o próprio perfil com o botão Editar.
 - O roteador não casa `/@:nomeUsuario` (pedaço fixo dentro do segmento): a rota é `/:perfil` e a tela confere o `@`; sem ele, leva a `/`. As rotas fixas (`/adicionar`, `/diario`, `/conta`…) ganham da dinâmica.
 - Álbum, Editar perfil e Conta ficam sem a barra inferior no celular.
+- O Voltar dessas telas (e das páginas de Termos e Privacidade) volta à tela anterior no site. Quando ela é a primeira do site na aba (link aberto direto ou a volta do login com o Google), vai ao início, sem deixar a tela no histórico.
 
 ## 3. Telas
 

@@ -66,7 +66,7 @@ export const Conta = () => {
 
       <Box sx={ContaStyles.lista}>
         <ButtonBase
-          disabled={exportando}
+          disabled={exportando || ocupado}
           onClick={() => void exportar()}
           sx={ContaStyles.item}
         >
