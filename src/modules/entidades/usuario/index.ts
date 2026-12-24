@@ -12,4 +12,5 @@ export type {
   AlteracaoConta,
   Conta,
 } from './usuario.types';
+export { UsuarioDialogs } from './usuarioDialogs';
 export { UsuarioQuery } from './usuarioQuery';

@@ -2,6 +2,7 @@ import { Adicionar } from 'containers/adicionar';
 import { Album } from 'containers/album';
 import { Conta } from 'containers/conta';
 import { Diario } from 'containers/diario';
+import { Documento } from 'containers/documento';
 import { EditarPerfil } from 'containers/editarPerfil';
 import { Entrar } from 'containers/entrar';
 import { EntrarConcluido } from 'containers/entrarConcluido';
@@ -22,6 +23,9 @@ export const rotas = createBrowserRouter([
         children: [{ path: '/entrar', element: <Entrar /> }],
       },
       { path: '/entrar/concluido', element: <EntrarConcluido /> },
+      // Os documentos abrem com e sem login: precisam ser lidos antes de entrar.
+      { path: '/termos', element: <Documento documento="termos" /> },
+      { path: '/privacidade', element: <Documento documento="privacidade" /> },
       {
         element: <SoLogado />,
         children: [

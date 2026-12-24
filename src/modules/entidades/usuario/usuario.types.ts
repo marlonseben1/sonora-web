@@ -4,6 +4,7 @@ export type Conta = components['schemas']['Conta'];
 export type AlteracaoConta = components['schemas']['AlteracaoConta'];
 export type AlbumFavorito = components['schemas']['AlbumFavorito'];
 export type Favoritos = components['schemas']['Favoritos'];
+export type Exportacao = components['schemas']['Exportacao'];
 export type Disponibilidade = components['schemas']['Disponibilidade'];
 // Na API, o onboarding se chama primeiro acesso.
 export type DadosOnboarding = components['schemas']['PrimeiroAcesso'];

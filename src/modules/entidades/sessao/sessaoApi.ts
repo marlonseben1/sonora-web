@@ -15,4 +15,9 @@ export const SessaoApi = {
     http
       .post('/auth/sair', undefined, { withCredentials: true })
       .then(() => undefined),
+  // Vai com o access token; o cookie só segue junto para a API poder apagá-lo.
+  sairDeTodos: () =>
+    http
+      .post('/auth/sair-de-todos', undefined, { withCredentials: true })
+      .then(() => undefined),
 };

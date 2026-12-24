@@ -19,3 +19,9 @@ export const COR_DO_TOM = {
   ok: 'success.main',
   neutro: undefined,
 } as const;
+
+// Nome do arquivo da exportação se a API não mandar um.
+export const ARQUIVO_EXPORTACAO_PADRAO = 'sonora-dados.json';
+
+// O link temporário do arquivo só é liberado depois de o navegador começar o download.
+export const ESPERA_LIBERAR_ARQUIVO_MS = 1000;

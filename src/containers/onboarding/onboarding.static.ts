@@ -9,8 +9,12 @@ export const OnboardingTextos = {
     ajuda: 'Veio da sua conta Google',
   },
   aceite: {
-    texto:
-      'Li e aceito os Termos de Uso e a Política de Privacidade e tenho 18 anos ou mais.',
+    antes: 'Li e aceito os ',
+    termos: 'Termos de Uso',
+    meio: ' e a ',
+    privacidade: 'Política de Privacidade',
+    depois: ' e tenho 18 anos ou mais.',
+    novaAba: ' (abre em nova aba)',
     erros: {
       obrigatorio: 'Para continuar, aceite os termos e confirme a idade',
     },

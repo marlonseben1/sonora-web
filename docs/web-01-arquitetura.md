@@ -35,12 +35,12 @@ sonora-web/
 │   ├── app/                     # rotas, layouts, providers, configurarDependencias.ts,
 │   │                            #   carregamento após login, reset das stores
 │   ├── containers/              # telas: entrar, entrarConcluido, onboarding, perfil, perfilPublico,
-│   │                            #   adicionar, album, diario, editarPerfil, conta
+│   │                            #   adicionar, album, diario, editarPerfil, conta, documento
 │   ├── modules/
 │   │   ├── entidades/
 │   │   │   ├── sessao/          # token na memória, refresh com Web Locks, login, logout
 │   │   │   ├── catalogo/        # AlbumApi, AlbumQuery, CapaAlbum, busca
-│   │   │   └── usuario/         # minha conta, nome de usuário, top 4
+│   │   │   └── usuario/         # minha conta, nome de usuário, top 4, exportar e excluir a conta
 │   │   └── fluxos/
 │   │       ├── escutas/         # registrar, editar, excluir, NotaEstrelas, diário
 │   │       └── perfil/          # cabeçalho, estatísticas, perfil de outra pessoa

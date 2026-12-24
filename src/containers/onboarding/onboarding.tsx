@@ -6,6 +6,7 @@ import {
   FormHelperText,
   FormLabel,
   InputAdornment,
+  Link,
   Stack,
   TextField,
   Typography,
@@ -17,13 +18,18 @@ import {
   UsuarioTextos,
 } from 'modules/entidades/usuario';
 import { Controller } from 'react-hook-form';
+import { Link as RouterLink } from 'react-router';
+import { TextoOculto } from 'shared/ui/textoOculto';
 import { OnboardingRules } from './onboarding.rules';
 import { OnboardingTextos } from './onboarding.static';
 import type { CampoProps } from './onboarding.types';
 import { useOnboarding } from './useOnboarding';
 
-const { nomeUsuario: AjudaUsuario, nomeExibicao: AjudaExibicao } =
-  OnboardingTextos;
+const {
+  aceite: Aceite,
+  nomeUsuario: AjudaUsuario,
+  nomeExibicao: AjudaExibicao,
+} = OnboardingTextos;
 
 const Campo = (props: CampoProps) => (
   <Stack spacing={1.5}>
@@ -183,7 +189,30 @@ export const Onboarding = () => {
                 }
                 label={
                   <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                    {OnboardingTextos.aceite.texto}
+                    {Aceite.antes}
+                    {/* Nova aba: voltar daqui perderia o que já foi digitado. */}
+                    <Link
+                      component={RouterLink}
+                      to="/termos"
+                      target="_blank"
+                      rel="noreferrer"
+                      color="inherit"
+                    >
+                      {Aceite.termos}
+                      <TextoOculto>{Aceite.novaAba}</TextoOculto>
+                    </Link>
+                    {Aceite.meio}
+                    <Link
+                      component={RouterLink}
+                      to="/privacidade"
+                      target="_blank"
+                      rel="noreferrer"
+                      color="inherit"
+                    >
+                      {Aceite.privacidade}
+                      <TextoOculto>{Aceite.novaAba}</TextoOculto>
+                    </Link>
+                    {Aceite.depois}
                   </Typography>
                 }
               />
