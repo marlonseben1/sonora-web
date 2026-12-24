@@ -4,6 +4,7 @@ import type {
   Conta,
   DadosOnboarding,
   Disponibilidade,
+  Exportacao,
   Favoritos,
 } from './usuario.types';
 
@@ -37,4 +38,16 @@ export const UsuarioApi = {
     http
       .put<Favoritos>('/minha-conta/favoritos', { albuns: mbids })
       .then((resposta) => resposta.data),
+
+  // O nome do arquivo vem no Content-Disposition, que a API expõe ao site.
+  exportar: () =>
+    http.get<Exportacao>('/minha-conta/exportacao').then((resposta) => ({
+      dados: resposta.data,
+      disposicao: String(resposta.headers['content-disposition'] ?? ''),
+    })),
+
+  excluirConta: (confirmacao: string) =>
+    http
+      .delete('/minha-conta', { data: { confirmacao } })
+      .then(() => undefined),
 };

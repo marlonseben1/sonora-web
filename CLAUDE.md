@@ -16,7 +16,7 @@ celular, barra lateral no desktop) e **perfis** (Meu perfil e `/@usuario`, com t
 escutas recentes, compartilhar e os estados), **Adicionar** (busca no catálogo com "Mais
 resultados"), **Álbum** (capa, suas escutas e faixas) e o **modal da escuta** (registrar, editar e
 excluir, com o `Dialogs` do `shared/ui`), o **Diário** (por mês e dia, com rolagem infinita) e o
-**Editar perfil** (nomes, bio e top 4, com o Escolher álbum). A Conta só tem Sair. Cada biblioteca entra só na issue que a usa.
+**Editar perfil** (nomes, bio e top 4, com o Escolher álbum) e a **Conta** (sair, sair de todos, exportar e excluir a conta; Termos e Política ainda com "Em breve"). Cada biblioteca entra só na issue que a usa.
 
 ## Documentação
 

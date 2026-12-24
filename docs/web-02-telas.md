@@ -35,17 +35,17 @@
 ```
 
 - ✅ Sem Feed no MVP. A barra tem 3 itens: inferior no celular, lateral fixa no desktop (ver seção 4).
-- Rotas do site: `/entrar`, `/entrar/concluido` (a API volta para ela depois do Google; leva ao `voltarPara` ou a `/`), `/primeiro-acesso`, `/` (meu perfil), `/adicionar`, `/album/:mbid`, `/diario`, `/perfil/editar`, `/conta`, `/@:nomeUsuario`. Rota que não existe leva a `/`.
+- Rotas do site: `/entrar`, `/entrar/concluido` (a API volta para ela depois do Google; leva ao `voltarPara` ou a `/`), `/primeiro-acesso`, `/` (meu perfil), `/adicionar`, `/album/:mbid`, `/diario`, `/perfil/editar`, `/conta`, `/@:nomeUsuario`, e `/termos` e `/privacidade`, que abrem com e sem login. Rota que não existe leva a `/`.
 - As rotas só aparecem depois de o site tentar voltar à sessão pelo cookie (disco girando enquanto isso): sem sessão, as de logado levam a `/entrar` (com `voltarPara`, menos depois de Sair); logado, `/entrar` leva a `/`; com o onboarding pendente, só `/primeiro-acesso` (a rota do onboarding; o nome vem da API), guardando a página aberta no `voltarPara`; ao concluir, segue para ela (ou `/`).
 - Logado abrindo `/@seu-proprio-usuario` vê o próprio perfil com o botão Editar.
 - O roteador não casa `/@:nomeUsuario` (pedaço fixo dentro do segmento): a rota é `/:perfil` e a tela confere o `@`; sem ele, leva a `/`. As rotas fixas (`/adicionar`, `/diario`, `/conta`…) ganham da dinâmica.
-- **Provisório**: a Conta tem só **Sair**. Álbum, Editar perfil e Conta ficam sem a barra inferior no celular.
+- Álbum, Editar perfil e Conta ficam sem a barra inferior no celular.
 
 ## 3. Telas
 
 ### A. Entrar
 - Nome, frase curta ("Registre os álbuns que você escuta, monte seu top 4 e acompanhe seu diário") e **Continuar com Google**.
-- Linha de aceite com links para Termos e Privacidade.
+- Linha de aceite com links para Termos e Privacidade (abrem na mesma aba; Voltar traz de volta ao Entrar).
 - No Safari do iPhone fora do modo instalado: dica "Adicionar à Tela de Início".
 - Erros: Google cancelado (volta sem mensagem), conta em exclusão (entrar cancela a exclusão), erro de rede.
 
@@ -53,7 +53,7 @@
 - Nome de usuário (vem com uma sugestão livre baseada no nome do Google, RF-AUTH-09; verificação de disponibilidade enquanto digita), nome de exibição (vem preenchido com o nome do Google), aceite dos termos e declaração de **18 anos ou mais**.
 - Aviso junto do campo: depois de escolher, o nome de usuário só pode ser trocado de novo em 30 dias.
 - A disponibilidade é consultada 400 ms depois de parar de digitar, só com o formato válido; o resultado fica embaixo do campo ("Verificando…", "Disponível", "Já está em uso", "Esse nome é reservado" ou, se a checagem falhar, "Não foi possível verificar agora").
-- Aceite e 18 anos numa caixa só; **Começar** fica desabilitado até marcar. Termos e Privacidade ainda sem link (entram junto com as páginas).
+- Aceite e 18 anos numa caixa só; **Começar** fica desabilitado até marcar. Termos e Privacidade são links que abrem em nova aba, para não perder o que já foi digitado.
 - Botão **Começar** → meu perfil vazio (ou o `voltarPara`). Nome que ficou em uso no meio do caminho volta como erro no campo. Começar trava enquanto envia.
 - **Sair** discreto embaixo de Começar, para quem entrou com a conta Google errada (mesma regra do Sair da Conta).
 
@@ -121,11 +121,15 @@
 - Link para **Conta**.
 
 ### J. Conta
+- Cabeçalho com **Voltar**, que volta para a tela de onde a pessoa veio (Editar perfil ou, no desktop, a que estava aberta); aberta por link direto, vai ao Meu perfil.
 - Sair, sair de todos os dispositivos.
   - Sair só acaba a sessão quando a API confirma (só ela apaga o cookie). Se falhar, toast "Não foi possível sair agora" (com o motivo embaixo) e a pessoa continua logada para tentar de novo.
-- Exportar meus dados (JSON baixado na hora).
-- Excluir conta (texto explicando a carência e o que é apagado; confirmação digitando o nome de usuário).
-- Links: Termos de Uso, Política de Privacidade, sobre o MusicBrainz/Cover Art Archive.
+  - Sair de todos pergunta antes: "Sair de todos os dispositivos?" / "Você vai precisar entrar de novo em todos os aparelhos, inclusive neste." / **Sair de todos**. Depois vai para Entrar. Se falhar, toast "Não foi possível sair dos dispositivos agora".
+  - Enquanto uma saída está a caminho, as duas e o Excluir conta ficam travados, com "Saindo…".
+- Exportar meus dados: baixa na hora o JSON com o nome que a API manda (`sonora-<usuário>-<data>.json`), com "Exportando…" enquanto isso e o toast "Arquivo … baixado". Passou das 5 do dia: "Limite de exportações" / "Dá para exportar até 5 vezes por dia. Tente de novo mais tarde.".
+- Excluir conta: dialog "Excluir sua conta?" / "Sua conta some do ar agora e é apagada de vez em 7 dias, com todas as escutas. Entrar de novo nesse prazo cancela.", com "Digite **<usuário>** para confirmar". **Excluir conta** só libera quando o nome confere. Nome recusado pela API: erro no campo; outro erro: toast e o dialog fica aberto. Deu certo: vai para Entrar com "Exclusão agendada para daqui a 7 dias".
+- Links: **Termos de Uso** (`/termos`) e **Política de Privacidade** (`/privacidade`), por enquanto com "Em breve" até os textos existirem; **Sobre o catálogo (MusicBrainz)** abre o site do MusicBrainz em nova aba.
+- "Entrou como <e-mail>" no fim.
 
 ## 4. Versão desktop
 
@@ -150,7 +154,7 @@ Vale a partir de **900 px** de largura (o `md` do MUI). Abaixo disso é a versã
 | G. Registrar / editar escuta | **Dialog centralizado** de até 480 px, sem a alça da folha. Mesmo conteúdo e mesmas regras |
 | H. Diário | Coluna estreita (até 680 px), mesma lista do celular, com destaque ao passar o mouse |
 | I. Editar perfil | Título à esquerda; Cancelar e Salvar (botão primário) à direita. Esquerda: nome, usuário, bio, link para Conta. Direita: top 4 |
-| J. Conta | Coluna estreita, barra lateral com o usuário marcado |
+| J. Conta | Coluna estreita (até 680 px), barra lateral com o usuário marcado |
 | Estados | Iguais, centralizados na área de conteúdo. O esqueleto de carregamento segue as duas colunas do perfil |
 
 - Listas e cartões ganham estado de *hover*; foco visível continua igual.

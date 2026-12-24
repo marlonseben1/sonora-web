@@ -94,6 +94,7 @@ Regras: corpo ≥ 16 px no celular (evita zoom do iOS em campos), altura de linh
 | `CampoBusca` e `ResultadosBusca` | `modules/entidades/catalogo` | A busca no catálogo, usada pelo Adicionar e pelo Escolher álbum. Quem usa guarda o texto e a espera de 400 ms; `ResultadosBusca` mostra dica, esqueleto, fora do ar, sem conexão, erro, vazio e a lista com "Mais resultados". Sem `aoEscolher`, cada resultado abre o Álbum; com ele, tocar escolhe o álbum |
 | `DialogEscolherAlbum` | `modules/entidades/catalogo` | Aberto pelo `CatalogoDialogs.escolherAlbum()`, devolve o álbum escolhido. Tela cheia no celular, 560 px no desktop; o Voltar do celular fecha |
 | `EditorTop4` | `modules/fluxos/perfil` | As 4 posições do top 4 no Editar perfil: Subir, Descer e Remover por álbum, Adicionar álbum nas vazias, sempre sem buracos |
+| `DialogExcluirConta` | `modules/entidades/usuario` | Aberto pelo `UsuarioDialogs.excluirConta(nomeUsuario)`: texto da carência, campo para digitar o nome de usuário e **Excluir conta** em vermelho, liberado só quando o nome confere. Chama a API e fecha com `true` quando a exclusão foi agendada |
 | `DialogEscuta` | `modules/fluxos/escutas` | Registrar e editar escuta; aberto pelo `EscutasDialogs` (`registrar(album)`, `editar(escuta)`). Folha de baixo no celular, dialog de 480 px no desktop |
 | `LinhaEscuta` | `modules/fluxos/escutas` | Linha do diário e das escutas recentes |
 | `CabecalhoPerfil` | `modules/fluxos/perfil` | Avatar, nomes, bio, ações |

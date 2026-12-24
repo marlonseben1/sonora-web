@@ -1,6 +1,6 @@
-import { Alert, Box, Button, Stack, Typography } from '@mui/material';
+import { Alert, Box, Button, Link, Stack, Typography } from '@mui/material';
 import { Sessao } from 'modules/entidades/sessao';
-import { useSearchParams } from 'react-router';
+import { Link as RouterLink, useSearchParams } from 'react-router';
 import { EntrarTextos } from './entrar.static';
 
 type CodigoErro = keyof typeof EntrarTextos.erros;
@@ -124,7 +124,15 @@ export const Entrar = () => {
             variant="caption"
             sx={{ color: 'text.secondary', textAlign: 'center' }}
           >
-            {EntrarTextos.aceite}
+            {EntrarTextos.aceite.antes}
+            <Link component={RouterLink} to="/termos" color="inherit">
+              {EntrarTextos.aceite.termos}
+            </Link>
+            {EntrarTextos.aceite.meio}
+            <Link component={RouterLink} to="/privacidade" color="inherit">
+              {EntrarTextos.aceite.privacidade}
+            </Link>
+            {EntrarTextos.aceite.depois}
           </Typography>
           {dicaIPhone && (
             <Typography

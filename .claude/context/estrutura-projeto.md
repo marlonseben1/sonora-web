@@ -24,7 +24,7 @@ app/ → containers/ → modules/fluxos/ → modules/entidades/ → shared/
 - **Entidades**: `sessao`, `catalogo`, `usuario`
 - **Fluxos**: `escutas`, `perfil`
 - **Containers**: `entrar`, `entrarConcluido`, `onboarding`, `perfil`, `perfilPublico`, `adicionar`, `album`,
-  `diario`, `editarPerfil`, `conta`
+  `diario`, `editarPerfil`, `conta`, `documento`
 
 `shared/` nunca importa de `modules/`. Uma entidade nunca importa um fluxo. Entre fluxos, só
 **`perfil → escutas`** (o perfil mostra as estrelas e as notas das escutas, pelo `index.ts`);

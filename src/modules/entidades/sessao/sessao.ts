@@ -98,6 +98,22 @@ export const Sessao = {
     encerrar(true);
   },
 
+  /** Revoga as sessões de todos os aparelhos, inclusive esta, e encerra aqui. */
+  sairDeTodos: async () => {
+    await SessaoApi.sairDeTodos();
+    encerrar(true);
+  },
+
+  /**
+   * A conta foi excluída e a API já revogou as sessões: encerra aqui e pede para a API apagar o
+   * cookie, que ficou com uma sessão revogada. Sem esperar: com ou sem cookie, entrar de novo
+   * funciona (e cancela a exclusão).
+   */
+  encerrarContaExcluida: () => {
+    void SessaoApi.sair().catch(() => undefined);
+    encerrar(true);
+  },
+
   urlEntrarComGoogle: (voltarPara: string | null) => {
     const url = new URL(
       `${import.meta.env.VITE_API_URL}/v1/auth/google/iniciar`,

@@ -3,8 +3,13 @@ export const EntrarTextos = {
   frase:
     'Registre os álbuns que você escuta, dê sua nota, monte seu top 4 e acompanhe tudo num diário.',
   continuar: 'Continuar com Google',
-  aceite:
-    'Ao continuar, você concorda com os Termos de Uso e a Política de Privacidade.',
+  aceite: {
+    antes: 'Ao continuar, você concorda com os ',
+    termos: 'Termos de Uso',
+    meio: ' e a ',
+    privacidade: 'Política de Privacidade',
+    depois: '.',
+  },
   dicaIPhone: {
     antes: 'No iPhone: toque em Compartilhar e depois em ',
     acao: 'Adicionar à Tela de Início',
