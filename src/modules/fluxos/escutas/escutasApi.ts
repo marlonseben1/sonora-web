@@ -13,6 +13,14 @@ export const EscutasApi = {
       .get<PaginaEscutas>('/minha-conta/escutas', { params: { cursor } })
       .then((resposta) => resposta.data),
 
+  diarioDe: (nomeUsuario: string, cursor: string | undefined) =>
+    http
+      .get<PaginaEscutas>(
+        `/perfis/${encodeURIComponent(nomeUsuario)}/escutas`,
+        { params: { cursor } },
+      )
+      .then((resposta) => resposta.data),
+
   doAlbum: (mbid: string) =>
     http
       .get<EscutasDoAlbum>(`/albuns/${encodeURIComponent(mbid)}/minhas-escutas`)

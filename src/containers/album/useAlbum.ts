@@ -34,6 +34,11 @@ export const useAlbum = () => {
   } = EscutasQuery.useDoAlbum(mbid);
   const erro = error ? normalize(error) : undefined;
 
+  // Aberto do meio de uma lista longa (diário, busca), o navegador manteria a rolagem dela.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   useEffect(() => {
     if (album && album.mbid !== mbid) {
       Catalogo.guardarAlbum(album);

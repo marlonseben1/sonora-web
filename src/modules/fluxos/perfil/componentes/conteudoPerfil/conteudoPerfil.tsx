@@ -145,6 +145,7 @@ export const ConteudoPerfil = ({ nomeUsuario }: ConteudoPerfilProps) => {
             <EscutasRecentes
               escutasRecentes={perfil.escutasRecentes}
               ehVoce={perfil.ehVoce}
+              nomeUsuario={perfil.nomeUsuario}
             />
           )
         }

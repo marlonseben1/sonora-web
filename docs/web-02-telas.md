@@ -35,11 +35,11 @@
 ```
 
 - ✅ Sem Feed no MVP. A barra tem 3 itens: inferior no celular, lateral fixa no desktop (ver seção 4).
-- Rotas do site: `/entrar`, `/entrar/concluido` (a API volta para ela depois do Google; leva ao `voltarPara` ou a `/`), `/primeiro-acesso`, `/` (meu perfil), `/adicionar`, `/album/:mbid`, `/diario`, `/perfil/editar`, `/conta`, `/@:nomeUsuario`, e `/termos` e `/privacidade`, que abrem com e sem login. Rota que não existe leva a `/`.
+- Rotas do site: `/entrar`, `/entrar/concluido` (a API volta para ela depois do Google; leva ao `voltarPara` ou a `/`), `/primeiro-acesso`, `/` (meu perfil), `/adicionar`, `/album/:mbid`, `/diario`, `/perfil/editar`, `/conta`, `/@:nomeUsuario`, `/@:nomeUsuario/diario`, e `/termos` e `/privacidade`, que abrem com e sem login. Rota que não existe leva a `/`.
 - As rotas só aparecem depois de o site tentar voltar à sessão pelo cookie (disco girando enquanto isso): sem sessão, as de logado levam a `/entrar` (com `voltarPara`, menos depois de Sair); logado, `/entrar` leva a `/`; com o onboarding pendente, só `/primeiro-acesso` (a rota do onboarding; o nome vem da API), guardando a página aberta no `voltarPara`; ao concluir, segue para ela (ou `/`).
 - Logado abrindo `/@seu-proprio-usuario` vê o próprio perfil com o botão Editar.
 - O roteador não casa `/@:nomeUsuario` (pedaço fixo dentro do segmento): a rota é `/:perfil` e a tela confere o `@`; sem ele, leva a `/`. As rotas fixas (`/adicionar`, `/diario`, `/conta`…) ganham da dinâmica.
-- Álbum, Editar perfil e Conta ficam sem a barra inferior no celular.
+- Álbum, Editar perfil, Conta e o diário de outra pessoa ficam sem a barra inferior no celular.
 - O Voltar dessas telas (e das páginas de Termos e Privacidade) volta à tela anterior no site. Quando ela é a primeira do site na aba (link aberto direto ou a volta do login com o Google), vai ao início, sem deixar a tela no histórico.
 
 ## 3. Telas
@@ -66,9 +66,13 @@
 - Vazio (perfil novo): mensagem com ação "Registrar minha primeira escuta" → Adicionar.
 
 ### D. Perfil de outra pessoa `/@usuario` (só logado)
-- Igual ao C, só leitura: sem Editar, com **Compartilhar**, com a barra de navegação normal (sem item marcado). Os espaços livres do top 4 ficam só tracejados, e as escutas recentes vêm sem "Ver diário" até o diário da pessoa existir.
+- Igual ao C, só leitura: sem Editar, com **Compartilhar**, com a barra de navegação normal (sem item marcado). Os espaços livres do top 4 ficam só tracejados, e o "Ver diário" das escutas recentes leva ao diário da pessoa.
 - Sem escutas: "Nenhuma escuta ainda" / "Quando {nome} registrar um álbum, as notas e as escutas aparecem aqui.", sem ação.
-- Diário da pessoa em `/@usuario/diario` (mesma lista do H, sem editar).
+- **Diário da pessoa** em `/@usuario/diario`: a mesma lista do H, com a mesma rolagem e os mesmos estados, só leitura.
+  - Cabeçalho com **Voltar**, "Diário" e o `@usuario`, que leva ao perfil. Sem a barra inferior no celular.
+  - Tocar numa escuta abre o Álbum. O comentário aparece inteiro embaixo da escuta, no lugar do ícone.
+  - Vazio: "Nenhuma escuta ainda" / "Quando @usuario registrar um álbum, as escutas aparecem aqui.", sem ação.
+  - `/@seu-proprio-usuario/diario` leva ao Diário normal (H), com a edição.
 - Não logado: vai para **Entrar** e, depois do login (e do onboarding, se for conta nova), volta para o perfil do link.
 - Não encontrado: estado "Perfil não encontrado".
 
@@ -151,7 +155,7 @@ Vale a partir de **900 px** de largura (o `md` do MUI). Abaixo disso é a versã
 | B. Onboarding | Coluna estreita, centralizada na altura, sem barra lateral |
 | C. Meu perfil / D. Perfil de outra pessoa | Coluna esquerda (até 360 px): cabeçalho, ações, top 4, notas. Coluna direita: escutas recentes em grade (8 no desktop, 6 no celular). Os dois com a barra lateral |
 | E. Adicionar | Coluna estreita |
-| F. Álbum | Esquerda: capa grande, título, artista, "Registrar escuta". Direita: suas escutas e faixas. Barra lateral marca a origem, que o link guarda no `state` da rota: aberto de um perfil (o seu ou o de outra pessoa), marca Perfil. Da busca, nada fica marcado ("Registrar escuta" já é o destaque); o Diário ainda não leva ao Álbum. Aberto por link direto, nada fica marcado |
+| F. Álbum | Esquerda: capa grande, título, artista, "Registrar escuta". Direita: suas escutas e faixas. Barra lateral marca a origem, que o link guarda no `state` da rota: aberto de um perfil (o seu ou o de outra pessoa) ou do diário de outra pessoa, marca Perfil. Da busca, nada fica marcado ("Registrar escuta" já é o destaque); o seu Diário não leva ao Álbum. Aberto por link direto, nada fica marcado |
 | G. Registrar / editar escuta | **Dialog centralizado** de até 480 px, sem a alça da folha. Mesmo conteúdo e mesmas regras |
 | H. Diário | Coluna estreita (até 680 px), mesma lista do celular, com destaque ao passar o mouse |
 | I. Editar perfil | Título à esquerda; Cancelar e Salvar (botão primário) à direita. Esquerda: nome, usuário, bio, link para Conta. Direita: top 4 |

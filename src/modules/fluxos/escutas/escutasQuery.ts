@@ -19,4 +19,13 @@ export const EscutasQuery = {
       }),
     { queryKey: CHAVE_DIARIO },
   ),
+
+  /** O diário de outra pessoa, nas mesmas páginas do meu. */
+  useDiarioDe: (nomeUsuario: string) =>
+    useInfiniteQuery({
+      queryKey: ['diarioDe', nomeUsuario],
+      queryFn: ({ pageParam }) => EscutasApi.diarioDe(nomeUsuario, pageParam),
+      initialPageParam: undefined as string | undefined,
+      getNextPageParam: (ultima) => ultima.proximoCursor ?? undefined,
+    }),
 };

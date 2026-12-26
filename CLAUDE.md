@@ -15,7 +15,7 @@ disponibilidade, nome de exibição e aceite dos termos), **moldura logada** (ba
 celular, barra lateral no desktop) e **perfis** (Meu perfil e `/@usuario`, com top 4, notas,
 escutas recentes, compartilhar e os estados), **Adicionar** (busca no catálogo com "Mais
 resultados"), **Álbum** (capa, suas escutas e faixas) e o **modal da escuta** (registrar, editar e
-excluir, com o `Dialogs` do `shared/ui`), o **Diário** (por mês e dia, com rolagem infinita) e o
+excluir, com o `Dialogs` do `shared/ui`), o **Diário** (por mês e dia, com rolagem infinita; o de outra pessoa em `/@usuario/diario`, só leitura) e o
 **Editar perfil** (nomes, bio e top 4, com o Escolher álbum) e a **Conta** (sair, sair de todos, exportar e excluir a conta; Termos e Política ainda com "Em breve"). Cada biblioteca entra só na issue que a usa.
 
 ## Documentação
