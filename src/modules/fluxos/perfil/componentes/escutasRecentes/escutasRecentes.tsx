@@ -9,25 +9,24 @@ import { EscutasRecentesStyles } from './escutasRecentes.styles';
 import type { EscutasRecentesProps } from './escutasRecentes.types';
 import { getDataCurta } from './escutasRecentes.utils';
 
-/** Fileira que rola para o lado no celular e grade no desktop, com "Ver diário" no seu perfil. */
+/** Fileira que rola para o lado no celular e grade no desktop, com "Ver diário" (o seu ou o da pessoa). */
 export const EscutasRecentes = ({
   escutasRecentes,
   ehVoce,
+  nomeUsuario,
 }: EscutasRecentesProps) => (
   <Box component="section" sx={EscutasRecentesStyles.secao}>
     <TituloSecao
       titulo={EscutasRecentesTextos.titulo}
       lateral={
-        ehVoce && (
-          <Link
-            component={RouterLink}
-            to="/diario"
-            underline="none"
-            sx={EscutasRecentesStyles.verDiario}
-          >
-            {EscutasRecentesTextos.verDiario}
-          </Link>
-        )
+        <Link
+          component={RouterLink}
+          to={ehVoce ? '/diario' : `/@${nomeUsuario}/diario`}
+          underline="none"
+          sx={EscutasRecentesStyles.verDiario}
+        >
+          {EscutasRecentesTextos.verDiario}
+        </Link>
       }
     />
     <Box component="ul" sx={EscutasRecentesStyles.lista}>

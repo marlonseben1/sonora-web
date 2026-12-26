@@ -35,7 +35,7 @@ sonora-web/
 │   ├── app/                     # rotas, layouts, providers, configurarDependencias.ts,
 │   │                            #   carregamento após login, reset das stores
 │   ├── containers/              # telas: entrar, entrarConcluido, onboarding, perfil, perfilPublico,
-│   │                            #   adicionar, album, diario, editarPerfil, conta, documento
+│   │                            #   adicionar, album, diario, diarioPublico, editarPerfil, conta, documento
 │   ├── modules/
 │   │   ├── entidades/
 │   │   │   ├── sessao/          # token na memória, refresh com Web Locks, login, logout

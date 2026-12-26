@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
-import type { Escuta, PaginaEscutas } from 'modules/fluxos/escutas';
-import { DiarioTextos } from './diario.static';
-import type { MesDoDiario } from './diario.types';
+import type { Escuta, PaginaEscutas } from '../../escutas.types';
+import { ListaDiarioTextos } from './listaDiario.static';
+import type { MesDoDiario } from './listaDiario.types';
 
 /** "Dezembro de 2026". */
 export const getTituloMes = (ouvidaEm: string) => {
@@ -17,10 +17,10 @@ export const getTituloDia = (ouvidaEm: string) => {
   const base = dia.format('D MMM');
 
   if (dia.isSame(hoje, 'day')) {
-    return `${DiarioTextos.hoje} · ${base}`;
+    return `${ListaDiarioTextos.hoje} · ${base}`;
   }
   if (dia.isSame(hoje.subtract(1, 'day'), 'day')) {
-    return `${DiarioTextos.ontem} · ${base}`;
+    return `${ListaDiarioTextos.ontem} · ${base}`;
   }
   return base;
 };

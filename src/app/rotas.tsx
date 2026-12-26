@@ -2,6 +2,7 @@ import { Adicionar } from 'containers/adicionar';
 import { Album } from 'containers/album';
 import { Conta } from 'containers/conta';
 import { Diario } from 'containers/diario';
+import { DiarioPublico } from 'containers/diarioPublico';
 import { Documento } from 'containers/documento';
 import { EditarPerfil } from 'containers/editarPerfil';
 import { Entrar } from 'containers/entrar';
@@ -43,6 +44,7 @@ export const rotas = createBrowserRouter([
           {
             element: <LayoutLogado sub />,
             children: [
+              { path: '/:perfil/diario', element: <DiarioPublico /> },
               { path: '/album/:mbid', element: <Album /> },
               { path: '/perfil/editar', element: <EditarPerfil /> },
               { path: '/conta', element: <Conta /> },

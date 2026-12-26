@@ -1,4 +1,5 @@
 export { useDisponibilidadeNomeUsuario } from './useDisponibilidadeNomeUsuario';
+export { useNomeUsuarioDaRota } from './useNomeUsuarioDaRota';
 export { Usuario } from './usuario';
 export {
   COR_DO_TOM,
