@@ -45,7 +45,8 @@ sonora-web/
 │   │       ├── escutas/         # registrar, editar, excluir, NotaEstrelas, diário
 │   │       └── perfil/          # cabeçalho, estatísticas, perfil de outra pessoa
 │   └── shared/                  # ui (loading, dialogs, notify, estados), lib (axios, queryClient),
-│                                #   api (tipos gerados do OpenAPI), errors, queries, rules, utils
+│                                #   api (tipos gerados do OpenAPI), errors, hooks (useVoltar),
+│                                #   queries, rules, utils
 ├── public/                      # ícones da PWA
 ├── Dockerfile                   # build em Node → nginx
 ├── deploy/nginx.conf
